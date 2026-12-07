@@ -1,0 +1,7539 @@
+:root {
+  --terracotta: #b5532f;
+  --terracotta-brand: #b5532f;
+  --green-wa: #16c759;
+  --dark-btn: #2a2625;
+  --cream-bg: #efece9;
+  --text-muted: #6b625b;
+  --text-dark: #18181b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Barlow", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--cream-bg);
+  color: var(--text-dark);
+  overflow-x: hidden;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+  background: #ffffff;
+  height: 76px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+/* Logo & BATU MBAY JAYA di sisi kiri */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: #111111;
+  flex-shrink: 0;
+}
+
+.brand img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid #e5e7eb;
+}
+
+.brand span {
+  font-family: "Barlow", sans-serif;
+  font-weight: 800;
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  letter-spacing: 0.03em;
+  color: #111111;
+}
+
+/* Mendorong menu ke kanan menempel dekat garis batas & tombol Lokasi */
+.nav-wrapper {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  list-style: none;
+  padding-right: 16px;
+  border-right: 1.5px solid #d4d0cc;
+}
+
+.nav-menu a {
+  font-family: "Barlow", sans-serif;
+  text-decoration: none;
+  color: #111111;
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+  color: var(--terracotta-brand);
+  font-weight: 700;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.nav-location {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: #111111;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.nav-location svg {
+  width: 22px;
+  height: 22px;
+}
+
+.nav-location span {
+  font-family: "Barlow", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border: 1px solid #555555;
+  border-radius: 999px;
+  padding: 1px 10px;
+  line-height: 2.25;
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 24px;
+  height: 2.5px;
+  background-color: #111111;
+  border-radius: 2px;
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease;
+}
+
+/* ================= HERO SECTION ================= */
+.hero {
+  position: relative;
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  padding: 72px 8% 110px;
+  overflow: hidden;
+  background-color: var(--terracotta);
+}
+
+/* ================= HERO SLIDER & ANIMASI ================= */
+.hero-slider {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+}
+
+.hero-slider:active {
+  cursor: grabbing;
+}
+
+.hero-slides {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.hero-slide {
+  position: relative;
+  min-width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.hero-bg-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% center; /* Fokus ke pekerja & bata di sisi kanan */
+  transform: scale(1.02);
+  transition: transform 0.8s ease;
+  display: block;
+}
+
+/* Animasi zoom-pan halus saat slide aktif */
+.hero-slide.is-active .hero-bg-photo {
+  animation: heroKenBurns 9s ease-in-out infinite alternate;
+}
+
+@keyframes heroKenBurns {
+  0% {
+    transform: scale(1.02) translateX(0px);
+  }
+  100% {
+    transform: scale(1.08) translateX(-14px);
+  }
+}
+
+/* Tombol geser & indikator di kanan bawah (aman di atas overlap tagline) */
+.hero-controls {
+  position: absolute;
+  right: 5%;
+  bottom: 58px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(24, 24, 27, 0.52);
+  backdrop-filter: blur(6px);
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.hero-nav-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.hero-nav-btn:hover {
+  background: var(--terracotta-brand);
+  transform: scale(1.06);
+}
+
+.hero-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hero-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition:
+    width 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.hero-dot.is-active {
+  width: 22px;
+  background: #ffffff;
+}
+
+/* Hormati preferensi reduced motion pengguna */
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide.is-active .hero-bg-photo {
+    animation: none;
+  }
+  .hero-slides {
+    transition: none;
+  }
+}
+
+.hero-ellipse {
+  position: absolute;
+  width: 1150px;
+  height: 1150px;
+  border-radius: 50%;
+  background-color: var(--terracotta);
+  top: -260px;
+  left: -330px;
+  z-index: 1;
+  box-shadow: 18px 0 38px rgba(0, 0, 0, 0.32);
+}
+
+/* Sejajarkan batas kiri blok teks Hero dengan logo & tepi kiri foto Tentang Kami */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  color: #ffffff;
+}
+
+.hero-subtitle {
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 10px;
+  max-width: 540px;
+}
+
+.hero-title {
+  font-size: clamp(1.9rem, 3.8vw, 3.15rem);
+  font-weight: 800;
+  line-height: 1.12;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  margin-bottom: 18px;
+  max-width: 700px;
+  text-shadow: 0 6px 12px rgba(0, 0, 0, 0.36);
+}
+
+.hero-desc {
+  font-size: clamp(0.95rem, 1.1vw, 1rem);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.92);
+  margin-bottom: 30px;
+  max-width: 620px; /* Diperlebar dari 460px agar teks muat 2 baris sebelum masuk lengkungan ellipse */
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 26px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    transform 0.15s ease,
+    opacity 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.95;
+}
+
+.btn-wa {
+  background-color: var(--green-wa);
+  color: #ffffff;
+}
+
+.btn-catalog {
+  background-color: var(--dark-btn);
+  color: #ffffff;
+}
+
+/* ================= TAGLINE SECTION ================= */
+.tagline-overlap {
+  position: relative;
+  z-index: 10;
+  margin-top: -36px;
+  background-color: var(--cream-bg);
+  border-radius: 26px 26px 0 0;
+  padding: 56px 6% 52px;
+  text-align: center;
+  box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.08);
+}
+
+.tagline-text {
+  font-size: clamp(1.35rem, 3.2vw, 40px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+/* ================= TENTANG KAMI SECTION ================= */
+.about-section {
+  background-color: var(--cream-bg);
+  padding: 36px 5% 90px;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 52px;
+}
+
+.section-title {
+  font-size: clamp(1.85rem, 3.2vw, 40px);
+  font-weight: 600;
+  color: var(--terracotta-brand);
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+
+.section-subtitle {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.about-grid {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 580px) 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.about-image-wrap {
+  width: 100%;
+  max-width: 580px;
+  aspect-ratio: 527 / 443;
+  box-shadow: 10px 4px 16px rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+  background-color: #dcd6d0;
+}
+
+.about-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.about-content {
+  padding-top: 4px;
+}
+
+.about-heading {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--terracotta-brand);
+  margin-bottom: 10px;
+}
+
+.about-paragraph {
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin-bottom: 22px;
+  text-align: justify;
+}
+
+.btn-about {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 192px;
+  height: 41px;
+  background-color: var(--terracotta-brand);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 8px;
+  margin-top: 4px;
+  transition:
+    transform 0.15s ease,
+    opacity 0.2s ease;
+}
+
+.btn-about:hover {
+  transform: translateY(-2px);
+  opacity: 0.94;
+}
+
+.btn-about svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ================= SEJAJARKAN DI LAYAR LEBAR (>= 1360px) ================= */
+@media (min-width: 1360px) {
+  .navbar {
+    padding: 0 calc(50% - 570px);
+  }
+}
+
+/* ================= RESPONSIVE TABLET (<= 1024px) ================= */
+@media (max-width: 1024px) {
+  .hero-ellipse {
+    left: -560px;
+  }
+
+  .about-grid {
+    gap: 36px;
+  }
+}
+
+@media (max-width: 820px) {
+  .navbar {
+    height: 68px;
+    padding: 0 6%;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .nav-wrapper {
+    display: block;
+    margin-left: 0;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border-top: 1px solid #efefef;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+
+  .nav-wrapper.open {
+    max-height: 340px;
+  }
+
+  .nav-menu {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 12px 6% 20px;
+    border-right: none;
+  }
+
+  .nav-menu li {
+    width: 100%;
+  }
+
+  .nav-menu a {
+    display: block;
+    padding: 12px 0;
+    font-size: 18px;
+    border-bottom: 1px solid #f4f4f5;
+  }
+
+  /* Hero Mobile: blok terakota rata di atas, tanpa lengkungan ellipse */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: auto;
+    padding: 36px 6% 84px;
+    gap: 24px;
+    overflow: visible;
+    background-color: var(--terracotta);
+  }
+
+  /* Hilangkan lengkungan ellipse di tampilan responsif */
+  .hero-ellipse {
+    display: none;
+  }
+
+  /* Teks & tombol di atas */
+  .hero-content {
+    order: 1;
+    position: relative;
+    z-index: 2;
+    max-width: 100%;
+  }
+
+  .hero-desc {
+    max-width: 100%;
+    margin-bottom: 22px;
+  }
+
+  /* Foto kotak slider ganti-ganti di bawah blok teks */
+  .hero-slider {
+    order: 2;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 4 / 3; /* Bentuk kotak proporsional di HP */
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+    z-index: 2;
+  }
+
+  .hero-bg-photo {
+    object-position: center;
+  }
+
+  .hero-controls {
+    right: 12px;
+    bottom: 12px;
+    z-index: 6;
+    padding: 4px 8px;
+    gap: 8px;
+  }
+
+  .hero-nav-btn {
+    width: 26px;
+    height: 26px;
+    font-size: 13px;
+  }
+
+  .tagline-overlap {
+    margin-top: -28px;
+    border-radius: 22px 22px 0 0;
+    padding: 42px 5% 36px;
+  }
+
+  .about-section {
+    padding: 24px 6% 68px;
+  }
+
+  .section-header {
+    margin-bottom: 32px;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .about-image-wrap {
+    max-width: 100%;
+    box-shadow: 6px 4px 12px rgba(0, 0, 0, 0.18);
+  }
+}
+
+/* ================= RESPONSIVE SMALL PHONE (<= 480px) ================= */
+@media (max-width: 480px) {
+  .brand img {
+    width: 38px;
+    height: 38px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .btn-about {
+    width: 100%;
+    max-width: 220px;
+  }
+  .about-paragraph {
+    text-align: justify;
+  }
+}
+
+/* ================= KENAPA HARUS KAMI SECTION ================= */
+.why-section {
+  background-color: #f6efe6;
+  padding: 76px 5% 88px;
+}
+
+.why-container {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.why-header {
+  text-align: center;
+  margin-bottom: 44px;
+}
+
+.why-title {
+  font-family: "Barlow", sans-serif;
+  font-size: 40px;
+  font-weight: 600; /* SemiBold */
+  line-height: 1.2;
+  color: #b5532f;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.why-subtitle {
+  font-family: "Barlow", sans-serif;
+  font-size: 16px;
+  font-weight: 500; /* Medium */
+  line-height: 1.5;
+  color: #3d3029;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 485px;
+  gap: 36px;
+  align-items: end;
+}
+
+.why-left {
+  min-width: 0;
+}
+
+.why-lead {
+  font-family: "Barlow", sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: #3d3029;
+  margin-bottom: 24px;
+}
+
+/* Grid 2 kolom untuk kotak 363 x 121 */
+.why-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 363px));
+  gap: 18px 20px;
+}
+
+.why-card {
+  width: 100%;
+  max-width: 363px;
+  min-height: 121px;
+  background-color: #ffffff;
+  border-radius: 20px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 6px 18px rgba(61, 48, 41, 0.08);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.why-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(61, 48, 41, 0.13);
+}
+
+.why-icon {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #18181b;
+}
+
+.why-icon svg {
+  width: 44px;
+  height: 44px;
+}
+
+.why-card-text {
+  min-width: 0;
+}
+
+.why-card-title {
+  font-family: "Barlow", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #18181b;
+  margin-bottom: 4px;
+}
+
+.why-card-desc {
+  font-family: "Barlow", sans-serif;
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: #3d3029;
+}
+
+/* Foto ukuran 485 x 443, radius 30 */
+.why-media {
+  width: 100%;
+  max-width: 485px;
+  aspect-ratio: 485 / 443;
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 0 12px 26px rgba(61, 48, 41, 0.14);
+}
+
+.why-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ================= RESPONSIVE KENAPA HARUS KAMI ================= */
+@media (max-width: 1200px) {
+  .why-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    align-items: start;
+  }
+
+  .why-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .why-card {
+    max-width: 100%;
+  }
+
+  .why-media {
+    max-width: 485px;
+  }
+}
+
+@media (max-width: 820px) {
+  .why-section {
+    padding: 56px 6% 68px;
+  }
+
+  .why-title {
+    font-size: clamp(1.85rem, 7vw, 40px);
+  }
+
+  .why-lead {
+    font-size: 16.5px;
+  }
+
+  .why-cards {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .why-card {
+    min-height: auto;
+    padding: 16px 18px;
+  }
+
+  .why-media {
+    max-width: 100%;
+    border-radius: 24px;
+  }
+}
+
+/* ================= MASALAH / PAIN POINT BANNER ================= */
+.problem-banner {
+  background-color: #2b211c;
+  padding: 68px 5%;
+  text-align: center;
+}
+
+.problem-container {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.problem-title {
+  font-family: "Barlow", sans-serif;
+  font-size: clamp(1.65rem, 3.2vw, 40px);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.problem-subtitle {
+  font-family: "Barlow", sans-serif;
+  font-size: clamp(15.5px, 1.5vw, 20px);
+  font-weight: 400;
+  line-height: 1.5;
+  color: #e3d3be;
+}
+
+/* ================= RESPONSIVE MASALAH BANNER ================= */
+@media (max-width: 820px) {
+  .problem-banner {
+    padding: 48px 6%;
+  }
+
+  .problem-title {
+    margin-bottom: 12px;
+  }
+
+  /* Hilangkan paksaan pindah baris agar mengalir alami di layar HP */
+  .problem-title br,
+  .problem-subtitle br {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .problem-banner {
+    padding: 40px 6%;
+  }
+
+  .problem-title {
+    font-size: 1.5rem;
+    line-height: 1.28;
+  }
+
+  .problem-subtitle {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+}
+
+/* ================= SOLUSI SECTION ================= */
+.solution-section {
+  background-color: #f5efe6;
+  padding: 80px 5% 92px;
+}
+
+.solution-container {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.solution-header {
+  text-align: center;
+  margin-bottom: 52px;
+}
+
+.solution-title {
+  font-family: "Barlow", sans-serif;
+  font-size: 40px;
+  font-weight: 600; /* SemiBold */
+  line-height: 1.22;
+  color: #b5532f;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.solution-subtitle {
+  font-family: "Barlow", sans-serif;
+  font-size: 16px;
+  font-weight: 400; /* Regular */
+  line-height: 1.5;
+  color: #3b2a24;
+}
+
+.solution-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 356px));
+  justify-content: center;
+  gap: 28px;
+}
+
+/* Total kotak per item: 356 x 392 */
+.solution-card {
+  position: relative;
+  width: 100%;
+  max-width: 356px;
+  min-height: 392px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(59, 42, 36, 0.12);
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.solution-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 30px rgba(59, 42, 36, 0.18);
+}
+
+/* Foto memenuhi area atas hingga menyatu di balik kotak teks bawah */
+.solution-photo-wrap {
+  position: absolute;
+  inset: 0 0 176px 0; /* Menyisakan ruang bawah agar kotak teks 216px tampil dominan */
+  overflow: hidden;
+  background-color: #dcd4ca;
+}
+
+.solution-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.solution-card:hover .solution-photo {
+  transform: scale(1.04);
+}
+
+/* Kotak isi teks warna #3D3029, radius atas 20px, radius bawah 0px, tinggi 216px */
+.solution-body {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: 216px;
+  background-color: #3d3029;
+  border-radius: 20px 20px 0 0;
+  padding: 24px 24px 26px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.solution-card-title {
+  font-family: "Barlow", sans-serif;
+  font-size: 20px;
+  font-weight: 700; /* Bold */
+  line-height: 1.3;
+  color: #e3d3be;
+  margin-bottom: 12px;
+}
+
+.solution-card-desc {
+  font-family: "Barlow", sans-serif;
+  font-size: 16px;
+  font-weight: 400; /* Regular */
+  line-height: 1.45;
+  color: #e3d3be;
+  max-width: 300px;
+}
+
+/* ================= RESPONSIVE SOLUSI SECTION ================= */
+@media (max-width: 1120px) {
+  .solution-grid {
+    grid-template-columns: repeat(2, minmax(0, 356px));
+    gap: 24px;
+  }
+}
+
+@media (max-width: 820px) {
+  .solution-section {
+    padding: 56px 6% 72px; /* Selaras dengan padding 6% section sebelumnya */
+  }
+
+  .solution-header {
+    margin-bottom: 36px;
+  }
+
+  .solution-title {
+    font-size: clamp(1.75rem, 6.2vw, 40px);
+  }
+
+  .solution-title br,
+  .solution-subtitle br {
+    display: none;
+  }
+
+  .solution-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    justify-items: center;
+  }
+
+  .solution-card {
+    max-width: 420px;
+    min-height: 360px;
+  }
+
+  .solution-photo-wrap {
+    inset: 0 0 156px 0;
+  }
+
+  .solution-body {
+    min-height: 204px;
+    padding: 20px 20px 22px;
+    border-radius: 20px 20px 0 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .solution-section {
+    padding: 44px 6% 60px;
+  }
+
+  .solution-card {
+    max-width: 100%;
+    min-height: 340px;
+  }
+
+  .solution-card-title {
+    font-size: 18.5px;
+  }
+
+  .solution-card-desc {
+    font-size: 15px;
+  }
+}
+
+/* ================= PRODUK KAMI SECTION ================= */
+.product-section {
+  background-color: #f5efe6;
+  padding: 80px 5% 92px;
+}
+
+.product-container {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.product-header {
+  text-align: center;
+  margin-bottom: 44px;
+}
+
+.product-title {
+  font-family: "Barlow", sans-serif;
+  font-size: 40px;
+  font-weight: 600; /* SemiBold */
+  line-height: 1.2;
+  color: #b5532f;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.product-subtitle {
+  font-family: "Barlow", sans-serif;
+  font-size: 16px;
+  font-weight: 400; /* Regular */
+  line-height: 1.5;
+  color: #3d3029;
+}
+
+/* Dasar Putih: 1265 x 516, radius 20px, drop shadow x=5 y=10 */
+.product-showcase {
+  width: 100%;
+  max-width: 1265px;
+  min-height: 516px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 5px 10px 24px rgba(61, 48, 41, 0.14);
+  padding: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Dua bagian menyatu di tengah (511 + 511 = 1022px) */
+.product-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 511px));
+  justify-content: center;
+  width: 100%;
+  max-width: 1022px;
+  min-height: 408px;
+}
+
+/* Foto Kiri: 511 x 408, radius atas kiri 40px & bawah kiri 40px */
+.product-media {
+  width: 100%;
+  max-width: 511px;
+  height: 408px;
+  border-radius: 40px 0 0 40px;
+  overflow: hidden;
+  background-color: #e6ddd2;
+}
+
+.product-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Panel Kanan: #3D3029, radius kanan atas 40px & kanan bawah 40px */
+.product-info {
+  width: 100%;
+  max-width: 511px;
+  min-height: 408px;
+  background-color: #3d3029;
+  border-radius: 0 40px 40px 0;
+  padding: 36px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* Badge Stok Tersedia: 139 x 22, radius 20px, bg #E3D3BE, teks #3D3029 14px Bold */
+.product-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 139px;
+  height: 22px;
+  background-color: #e3d3be;
+  border-radius: 20px;
+  font-family: "Barlow", sans-serif;
+  font-size: 14px;
+  font-weight: 700; /* Bold */
+  line-height: 1;
+  color: #3d3029;
+  margin-bottom: 14px;
+}
+
+/* Judul Produk: putih, 24px Bold */
+.product-name {
+  font-family: "Barlow", sans-serif;
+  font-size: 24px;
+  font-weight: 700; /* Bold */
+  line-height: 1.25;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+/* Deskripsi Singkat: #E3D3BE, 16px Regular */
+.product-desc {
+  font-family: "Barlow", sans-serif;
+  font-size: 16px;
+  font-weight: 400; /* Regular */
+  line-height: 1.45;
+  color: #e3d3be;
+  margin-bottom: 16px;
+}
+
+.product-price-block {
+  margin-bottom: 22px;
+}
+
+.product-price-label {
+  display: block;
+  font-family: "Barlow", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: rgba(227, 211, 190, 0.85);
+  margin-bottom: 2px;
+}
+
+.product-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+/* Harga: putih, 32px */
+.product-price-amount {
+  font-family: "Barlow", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+.product-price-unit {
+  font-family: "Barlow", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: #e3d3be;
+}
+
+.product-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Tombol Lihat Detail: 115 x 41, warna #B5532F */
+.btn-product-detail {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 115px;
+  height: 41px;
+  background-color: #b5532f;
+  color: #ffffff;
+  border-radius: 6px;
+  font-family: "Barlow", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.btn-product-detail:hover {
+  background-color: #9b4425;
+  transform: translateY(-1px);
+}
+
+/* Tombol Pesan via WhatsApp: 163 x 43, warna #1EBE5A */
+.btn-product-wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 163px;
+  height: 43px;
+  background-color: #1ebe5a;
+  color: #ffffff;
+  border-radius: 6px;
+  font-family: "Barlow", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.btn-product-wa:hover {
+  background-color: #17a44d;
+  transform: translateY(-1px);
+}
+
+/* ================= RESPONSIVE PRODUK KAMI ================= */
+@media (max-width: 1120px) {
+  .product-showcase {
+    min-height: auto;
+    padding: 36px;
+  }
+
+  .product-split {
+    grid-template-columns: 1fr;
+    max-width: 640px;
+    min-height: auto;
+  }
+
+  .product-media {
+    max-width: 100%;
+    height: 320px;
+    border-radius: 30px 30px 0 0;
+  }
+
+  .product-info {
+    max-width: 100%;
+    min-height: auto;
+    border-radius: 0 0 30px 30px;
+    padding: 28px 32px 32px;
+  }
+}
+
+@media (max-width: 820px) {
+  .product-section {
+    padding: 52px 6% 72px; /* Selaras dengan padding 6% section sebelumnya */
+  }
+
+  .product-header {
+    margin-bottom: 32px;
+  }
+
+  .product-title {
+    font-size: clamp(1.85rem, 6.5vw, 40px);
+  }
+
+  .product-showcase {
+    padding: 18px;
+    border-radius: 18px;
+    box-shadow: 4px 8px 18px rgba(61, 48, 41, 0.14);
+  }
+
+  .product-media {
+    height: 230px;
+    border-radius: 22px 22px 0 0;
+  }
+
+  .product-info {
+    padding: 24px 20px 26px;
+    border-radius: 0 0 22px 22px;
+  }
+
+  .product-desc br {
+    display: none;
+  }
+
+  .product-price-amount {
+    font-size: 28px;
+  }
+
+  .product-actions {
+    width: 100%;
+  }
+
+  .btn-product-detail,
+  .btn-product-wa {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 115px;
+    padding: 0 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .product-section {
+    padding: 44px 6% 60px;
+  }
+
+  .product-showcase {
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .product-media {
+    height: 200px;
+    border-radius: 18px 18px 0 0;
+  }
+
+  .product-info {
+    padding: 20px 18px 22px;
+    border-radius: 0 0 18px 18px;
+  }
+
+  .product-name {
+    font-size: 21px;
+  }
+
+  .product-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .btn-product-detail,
+  .btn-product-wa {
+    width: 100%;
+    height: 42px;
+  }
+}
+
+/* ================= KATEGORI PRODUK SECTION ================= */
+.category-section {
+  background-color: #f5efe6;
+  padding: 80px 5% 92px;
+}
+
+.category-container {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.category-header {
+  text-align: center;
+  margin-bottom: 44px;
+}
+
+/* Judul Section: #B5532F, 40px SemiBold, Barlow */
+.category-title {
+  font-family: "Barlow", sans-serif;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #b5532f;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+/* Subjudul Section: 16px Regular, Barlow */
+.category-subtitle {
+  font-family: "Barlow", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #3d3029;
+}
+
+/* Wadah Putih Utama: 1265 x 516, radius 20px, drop shadow x=5 y=10 */
+.category-showcase {
+  width: 100%;
+  max-width: 1265px;
+  min-height: 516px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 5px 10px 24px rgba(61, 48, 41, 0.14);
+  padding: 54px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 3 Kartu di dalam wadah putih (3 x 309px = 927px) */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 309px));
+  justify-content: center;
+  gap: 28px;
+  width: 100%;
+}
+
+/* Kartu Kategori: 309 x 355, radius 20px */
+.category-card {
+  position: relative;
+  width: 100%;
+  max-width: 309px;
+  min-height: 355px;
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  box-shadow: 0 8px 20px rgba(61, 48, 41, 0.12);
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 26px rgba(61, 48, 41, 0.18);
+}
+
+/* Area Foto di bagian atas kartu */
+.category-photo-wrap {
+  position: absolute;
+  inset: 0 0 178px 0;
+  background-color: #e6ddd2;
+  overflow: hidden;
+}
+
+.category-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.category-card:hover .category-photo {
+  transform: scale(1.04);
+}
+
+/* Panel Bawah Warna #3D3029: 309 x 178 */
+.category-panel {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: 178px;
+  background-color: #3d3029;
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+/* Badge Status: 78 x 14, radius 20px, bg #E3D3BE, teks hitam 15px */
+.category-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 78px;
+  height: 16px;
+  padding: 0 10px;
+  background-color: #e3d3be;
+  border-radius: 20px;
+  font-family: "Barlow", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  color: #000000;
+  margin-bottom: 8px;
+}
+
+/* Judul Kartu: #E3D3BE, 24px Bold */
+.category-name {
+  font-family: "Barlow", sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #e3d3be;
+  margin-bottom: 6px;
+}
+
+/* Deskripsi Kartu: #E3D3BE, 16px Regular */
+.category-desc {
+  font-family: "Barlow", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: #e3d3be;
+  margin-bottom: 14px;
+}
+
+/* Tombol Lihat Detail: #B5532F, 144 x 32, radius 10px, teks putih 20px Bold */
+.btn-category-detail {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 144px;
+  height: 32px;
+  background-color: #b5532f;
+  color: #ffffff;
+  border-radius: 10px;
+  font-family: "Barlow", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.btn-category-detail:hover {
+  background-color: #9b4425;
+  transform: translateY(-1px);
+}
+
+/* ================= RESPONSIVE KATEGORI PRODUK ================= */
+@media (max-width: 1120px) {
+  .category-showcase {
+    min-height: auto;
+    padding: 36px 28px;
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 309px));
+    gap: 24px;
+  }
+}
+
+@media (max-width: 820px) {
+  .category-section {
+    padding: 52px 6% 72px; /* Selaras dengan padding 6% section sebelumnya */
+  }
+
+  .category-header {
+    margin-bottom: 32px;
+  }
+
+  .category-title {
+    font-size: clamp(1.85rem, 6.5vw, 40px);
+  }
+
+  .category-showcase {
+    padding: 20px 16px;
+    border-radius: 18px;
+    box-shadow: 4px 8px 18px rgba(61, 48, 41, 0.14);
+  }
+
+  .category-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    justify-items: center;
+  }
+
+  .category-card {
+    max-width: 340px;
+  }
+}
+
+@media (max-width: 480px) {
+  .category-section {
+    padding: 44px 6% 60px;
+  }
+
+  .category-showcase {
+    padding: 16px 14px;
+    border-radius: 16px;
+  }
+
+  .category-card {
+    max-width: 100%;
+    border-radius: 18px;
+  }
+
+  .category-panel {
+    padding: 16px;
+  }
+
+  .category-name {
+    font-size: 21px;
+  }
+
+  .category-desc {
+    font-size: 15px;
+  }
+
+  .btn-category-detail {
+    font-size: 17px;
+    width: 136px;
+    height: 34px;
+  }
+}
+
+/* ================= PROMO SECTION ================= */
+.promo-section {
+  background-color: #f5efe6;
+  padding: 80px 5% 92px;
+}
+
+.promo-container {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.promo-header {
+  text-align: center;
+  margin-bottom: 44px;
+}
+
+/* Judul Section: #B5532F, 40px SemiBold, Barlow */
+.promo-title {
+  font-family: "Barlow", sans-serif;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #b5532f;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+/* Subjudul Section: #3D3029, 16px Regular, Barlow */
+.promo-subtitle {
+  font-family: "Barlow", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #3d3029;
+}
+
+/* Wadah Putih Utama: 1265 x 516, radius 20px, drop shadow x=5 y=10 */
+.promo-showcase {
+  position: relative;
+  width: 100%;
+  max-width: 1265px;
+  min-height: 516px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 5px 10px 24px rgba(61, 48, 41, 0.14);
+  padding: 54px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Badge Diskon: #0057C9, 193 x 164, teks 32px Bold */
+.promo-badge {
+  position: absolute;
+  top: -12px;
+  right: 78px;
+  z-index: 6;
+  width: 193px;
+  height: 164px;
+  border-radius: 50%;
+  background-color: #0057c9;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px;
+  box-shadow: 0 10px 22px rgba(0, 87, 201, 0.28);
+}
+
+.promo-badge span {
+  font-family: "Barlow", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+/* Dua Panel Menyatu (511 + 511 = 1022px) */
+.promo-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 511px));
+  justify-content: center;
+  width: 100%;
+  max-width: 1022px;
+  min-height: 408px;
+}
+
+/* Panel Kiri: 511 x 408, radius kiri atas & bawah 40px */
+.promo-left {
+  width: 100%;
+  max-width: 511px;
+  min-height: 408px;
+  background-color: #3d3029;
+  border-radius: 40px 0 0 40px;
+  padding: 20px 24px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Foto dalam panel kiri: 416 x 282 */
+.promo-photo-wrap {
+  width: 100%;
+  max-width: 416px;
+  height: 282px;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #2b211c;
+}
+
+.promo-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Teks di bawah foto kiri: warna #E3D3BE, ukuran 20px */
+.promo-meta-list {
+  list-style: disc;
+  padding-left: 20px;
+  width: 100%;
+  max-width: 416px;
+  margin-top: 10px;
+}
+
+.promo-meta-list li {
+  font-family: "Barlow", sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #e3d3be;
+}
+
+/* Panel Kanan: 511 x 408, radius kanan atas & bawah 40px */
+.promo-right {
+  width: 100%;
+  max-width: 511px;
+  min-height: 408px;
+  background-color: #3d3029;
+  border-radius: 0 40px 40px 0;
+  padding: 40px 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* Judul dalam panel kanan: #E3D3BE, 24px Bold */
+.promo-product-name {
+  font-family: "Barlow", sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #e3d3be;
+  margin-bottom: 8px;
+}
+
+/* Subjudul/Deskripsi dalam panel kanan: #E3D3BE, 16px Regular */
+.promo-product-desc {
+  font-family: "Barlow", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #e3d3be;
+  margin-bottom: 18px;
+}
+
+.promo-price-box {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+}
+
+.promo-price-caption {
+  font-family: "Barlow", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: rgba(227, 211, 190, 0.85);
+  margin-bottom: 2px;
+}
+
+/* Harga Paket: #E3D3BE, 28px Bold */
+.promo-price-value {
+  font-family: "Barlow", sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #e3d3be;
+  margin-bottom: 4px;
+}
+
+.promo-price-note {
+  font-family: "Barlow", sans-serif;
+  font-size: 13.5px;
+  font-weight: 400;
+  color: rgba(227, 211, 190, 0.85);
+}
+
+/* Tombol Lihat Detail: #B5532F, 115 x 41, radius 10px */
+.btn-promo-detail {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 115px;
+  height: 41px;
+  background-color: #b5532f;
+  color: #ffffff;
+  border-radius: 10px;
+  font-family: "Barlow", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.btn-promo-detail:hover {
+  background-color: #9b4425;
+  transform: translateY(-1px);
+}
+
+/* ================= RESPONSIVE PROMO SECTION ================= */
+@media (max-width: 1120px) {
+  .promo-showcase {
+    min-height: auto;
+    padding: 36px 28px;
+  }
+
+  .promo-badge {
+    top: -16px;
+    right: 28px;
+    width: 156px;
+    height: 134px;
+  }
+
+  .promo-badge span {
+    font-size: 25px;
+  }
+
+  .promo-split {
+    grid-template-columns: 1fr;
+    max-width: 640px;
+    min-height: auto;
+  }
+
+  .promo-left {
+    max-width: 100%;
+    min-height: auto;
+    border-radius: 30px 30px 0 0;
+    padding: 24px;
+    gap: 16px;
+  }
+
+  .promo-photo-wrap {
+    max-width: 480px;
+    height: 260px;
+  }
+
+  .promo-meta-list {
+    max-width: 480px;
+    font-size: 18px;
+  }
+
+  .promo-right {
+    max-width: 100%;
+    min-height: auto;
+    border-radius: 0 0 30px 30px;
+    padding: 28px 32px 32px;
+  }
+}
+
+@media (max-width: 820px) {
+  .promo-section {
+    padding: 52px 6% 72px; /* Selaras dengan padding 6% section sebelumnya */
+  }
+
+  .promo-header {
+    margin-bottom: 32px;
+  }
+
+  .promo-title {
+    font-size: clamp(1.85rem, 6.5vw, 40px);
+  }
+
+  .promo-showcase {
+    padding: 20px 16px;
+    border-radius: 18px;
+    box-shadow: 4px 8px 18px rgba(61, 48, 41, 0.14);
+  }
+
+  .promo-badge {
+    top: -14px;
+    right: 16px;
+    width: 124px;
+    height: 106px;
+  }
+
+  .promo-badge span {
+    font-size: 19px;
+  }
+
+  .promo-left {
+    border-radius: 22px 22px 0 0;
+    padding: 18px;
+  }
+
+  .promo-photo-wrap {
+    max-width: 100%;
+    height: 220px;
+  }
+
+  .promo-meta-list {
+    max-width: 100%;
+  }
+
+  .promo-meta-list li {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  .promo-right {
+    border-radius: 0 0 22px 22px;
+    padding: 22px 20px 26px;
+  }
+
+  .promo-product-desc br {
+    display: none;
+  }
+
+  .promo-price-value {
+    font-size: 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  .promo-section {
+    padding: 44px 6% 60px;
+  }
+
+  .promo-showcase {
+    padding: 16px 14px;
+    border-radius: 16px;
+  }
+
+  .promo-badge {
+    top: -12px;
+    right: 12px;
+    width: 108px;
+    height: 92px;
+  }
+
+  .promo-badge span {
+    font-size: 16px;
+  }
+
+  .promo-left {
+    border-radius: 18px 18px 0 0;
+    padding: 14px;
+  }
+
+  .promo-photo-wrap {
+    height: 190px;
+  }
+
+  .promo-meta-list li {
+    font-size: 15px;
+  }
+
+  .promo-right {
+    border-radius: 0 0 18px 18px;
+    padding: 20px 18px 22px;
+  }
+
+  .promo-product-name {
+    font-size: 21px;
+  }
+
+  .btn-promo-detail {
+    width: 100%;
+  }
+}
+
+/* ================= CARA KERJA SECTION ================= */
+.workflow-section {
+  background-color: #f5efe6;
+  padding: 80px 5% 92px;
+}
+
+.workflow-container {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.workflow-header {
+  text-align: center;
+  margin-bottom: 44px;
+}
+
+/* Judul Section: #B5532F, 40px SemiBold, Barlow */
+.workflow-title {
+  font-family: "Barlow", sans-serif;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #b5532f;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+/* Subjudul Section: #B5532F, 16px Regular, Barlow */
+.workflow-subtitle {
+  font-family: "Barlow", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #b5532f;
+}
+
+/* Grid 3 Kolom x 2 Baris (3 x 362px = 1086px) */
+.workflow-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 362px));
+  justify-content: center;
+  gap: 28px 32px;
+}
+
+/* Kartu: 362 x 198, putih, radius 10px, drop shadow x=0 y=4 */
+.workflow-card {
+  width: 100%;
+  max-width: 362px;
+  min-height: 198px;
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(61, 48, 41, 0.14);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.workflow-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(61, 48, 41, 0.18);
+}
+
+.workflow-card-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+/* Bulatan/Oval Nomor: #E3D3BE, 56 x 49 */
+.workflow-step-badge {
+  flex-shrink: 0;
+  width: 56px;
+  height: 49px;
+  border-radius: 50%;
+  background-color: #e3d3be;
+  color: #2b211c;
+  font-family: "Barlow", sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Judul Kartu: #B5532F, 24px Bold */
+.workflow-card-title {
+  font-family: "Barlow", sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #b5532f;
+}
+
+/* Isi Teks Kartu: #3D3029, 20px Regular */
+.workflow-card-desc {
+  font-family: "Barlow", sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.32;
+  color: #3d3029;
+}
+
+/* ================= RESPONSIVE CARA KERJA ================= */
+@media (max-width: 1140px) {
+  .workflow-grid {
+    grid-template-columns: repeat(2, minmax(0, 362px));
+    gap: 24px;
+  }
+}
+
+@media (max-width: 820px) {
+  .workflow-section {
+    padding: 52px 6% 72px; /* Selaras dengan padding 6% section sebelumnya */
+  }
+
+  .workflow-header {
+    margin-bottom: 32px;
+  }
+
+  .workflow-title {
+    font-size: clamp(1.85rem, 6.5vw, 40px);
+  }
+
+  .workflow-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    justify-items: center;
+  }
+
+  .workflow-card {
+    max-width: 440px;
+    min-height: auto;
+    padding: 18px 20px;
+  }
+
+  .workflow-card-title {
+    font-size: 21px;
+  }
+
+  .workflow-card-desc {
+    font-size: 17px;
+    line-height: 1.4;
+  }
+}
+
+@media (max-width: 480px) {
+  .workflow-section {
+    padding: 44px 6% 60px;
+  }
+
+  .workflow-card {
+    max-width: 100%;
+    padding: 16px 18px;
+  }
+
+  .workflow-step-badge {
+    width: 48px;
+    height: 42px;
+    font-size: 16px;
+  }
+
+  .workflow-card-title {
+    font-size: 19.5px;
+  }
+
+  .workflow-card-desc {
+    font-size: 16px;
+    line-height: 1.45;
+  }
+}
+
+/* ================= CARA KERJA PEMESANAN SECTION ================= */
+.order-flow-section {
+  background-color: #f5efe6;
+  padding: 80px 5% 92px;
+}
+
+.order-flow-container {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.order-flow-header {
+  text-align: center;
+  margin-bottom: 44px;
+}
+
+/* Judul Section: #B5532F, 40px SemiBold, Barlow */
+.order-flow-title {
+  font-family: "Barlow", sans-serif;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #b5532f;
+  text-transform: uppercase;
+}
+
+.order-flow-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 641px) minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+}
+
+.order-flow-left {
+  min-width: 0;
+}
+
+/* Label Kecil: PROSES PEMESANAN, #3D3029, 16px */
+.order-flow-kicker {
+  display: block;
+  font-family: "Barlow", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  color: #3d3029;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+/* Headline Kiri: #3D3029, 50px */
+.order-flow-headline {
+  font-family: "Barlow", sans-serif;
+  font-size: 50px;
+  font-weight: 600;
+  line-height: 1.08;
+  color: #3d3029;
+  margin-bottom: 28px;
+}
+
+/* Foto Kiri: 641 x 252 */
+.order-flow-media {
+  width: 100%;
+  max-width: 641px;
+  height: 252px;
+  overflow: hidden;
+  box-shadow: 0 10px 22px rgba(61, 48, 41, 0.16);
+}
+
+.order-flow-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Kolom Kanan: Alur Langkah 1 - 5 */
+.order-flow-right {
+  min-width: 0;
+  padding-top: 8px;
+}
+
+.order-flow-steps {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Garis Vertikal Putih: ukuran 7 x 417 di belakang bulatan nomor (53 x 53) */
+.order-flow-line {
+  position: absolute;
+  left: 23px; /* (53px - 7px) / 2 = 23px agar tepat di tengah bulatan 53px */
+  top: 26px;
+  width: 7px;
+  height: 417px;
+  background-color: #ffffff;
+  z-index: 1;
+}
+
+.order-step-item {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+/* Bulatan Nomor: 53 x 53, warna #E3D3BE */
+.order-step-num {
+  flex-shrink: 0;
+  width: 53px;
+  height: 53px;
+  border-radius: 50%;
+  background-color: #e3d3be;
+  color: #3d3029;
+  font-family: "Barlow", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.order-step-content {
+  min-width: 0;
+}
+
+/* Judul Alur: #3D3029, 32px */
+.order-step-title {
+  font-family: "Barlow", sans-serif;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #3d3029;
+  margin-bottom: 4px;
+}
+
+/* Subjudul Alur: #3D3029, 16px */
+.order-step-desc {
+  font-family: "Barlow", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: #3d3029;
+}
+
+/* ================= RESPONSIVE CARA KERJA PEMESANAN ================= */
+@media (max-width: 1120px) {
+  .order-flow-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .order-flow-headline {
+    font-size: clamp(2.1rem, 4.5vw, 50px);
+  }
+
+  .order-flow-media {
+    max-width: 100%;
+    height: 260px;
+  }
+
+  .order-flow-line {
+    height: calc(100% - 53px);
+  }
+}
+
+@media (max-width: 820px) {
+  .order-flow-section {
+    padding: 52px 6% 72px; /* Selaras dengan padding 6% section sebelumnya */
+  }
+
+  .order-flow-header {
+    margin-bottom: 32px;
+  }
+
+  .order-flow-title {
+    font-size: clamp(1.85rem, 6.5vw, 40px);
+  }
+
+  .order-flow-headline {
+    font-size: clamp(1.85rem, 7vw, 38px);
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+
+  .order-flow-headline br {
+    display: none;
+  }
+
+  .order-flow-media {
+    height: 210px;
+    border-radius: 14px;
+  }
+
+  .order-flow-steps {
+    gap: 20px;
+  }
+
+  .order-flow-line {
+    left: 23px;
+    top: 26px;
+    width: 7px;
+    height: calc(100% - 53px);
+  }
+
+  .order-step-title {
+    font-size: 24px;
+    line-height: 1.2;
+  }
+}
+
+@media (max-width: 480px) {
+  .order-flow-section {
+    padding: 44px 6% 60px;
+  }
+
+  .order-flow-kicker {
+    font-size: 14px;
+  }
+
+  .order-flow-headline {
+    font-size: 1.75rem;
+  }
+
+  .order-flow-media {
+    height: 185px;
+    border-radius: 12px;
+  }
+
+  .order-step-item {
+    gap: 14px;
+  }
+
+  .order-step-title {
+    font-size: 21px;
+  }
+
+  .order-step-desc {
+    font-size: 15px;
+  }
+}
+
+/* ================= KATALOG SECTION ================= */
+.catalog-section {
+  background-color: #f5efe6;
+  padding: 80px 5% 92px;
+}
+
+.catalog-container {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.catalog-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+/* Judul Section: #B5532F, 40px SemiBold, Barlow */
+.catalog-title {
+  font-family: "Barlow", sans-serif;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #b5532f;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+/* Tulisan "Pilih batu bata, langsung pesan": #3D3029, 32px SemiBold */
+.catalog-lead {
+  font-family: "Barlow", sans-serif;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #3d3029;
+  margin-bottom: 6px;
+}
+
+/* Subjudul: #3D3029, 16px Regular */
+.catalog-subtitle {
+  font-family: "Barlow", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: #3d3029;
+}
+
+/* Wadah Katalog: 1191 x 400, bg #E3D3BE */
+.catalog-box {
+  width: 100%;
+  max-width: 1191px;
+  min-height: 400px;
+  margin: 0 auto;
+  background-color: #e3d3be;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(61, 48, 41, 0.1);
+}
+
+/* Header Baris Katalog: 1190 x 76, bg #3D3029, radius atas kiri & kanan 20px */
+.catalog-head-row {
+  display: grid;
+  grid-template-columns:
+    114px minmax(140px, 1.1fr) minmax(150px, 1.1fr) minmax(160px, 1.15fr)
+    minmax(110px, 0.9fr) 163px;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  max-width: 1190px;
+  min-height: 76px;
+  background-color: #3d3029;
+  border-radius: 20px 20px 0 0;
+  padding: 0 28px;
+}
+
+.catalog-col-head {
+  font-family: "Barlow", sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* Body 3 Baris Produk */
+.catalog-body {
+  padding: 16px 28px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.catalog-item {
+  display: grid;
+  grid-template-columns:
+    114px minmax(140px, 1.1fr) minmax(150px, 1.1fr) minmax(160px, 1.15fr)
+    minmax(110px, 0.9fr) 163px;
+  align-items: center;
+  gap: 18px;
+}
+
+/* Foto Katalog: 114 x 78 */
+.catalog-thumb-wrap {
+  width: 114px;
+  height: 78px;
+  overflow: hidden;
+  background-color: #cfc0ab;
+  flex-shrink: 0;
+}
+
+.catalog-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Teks di sebelah foto: #3D3029, ukuran 24px */
+.catalog-cell {
+  font-family: "Barlow", sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #3d3029;
+  text-align: center;
+}
+
+.catalog-stock.is-available {
+  color: #b5532f;
+  font-weight: 500;
+}
+
+.catalog-action {
+  display: flex;
+  justify-content: center;
+}
+
+/* Tombol Pesan via WhatsApp: 163 x 43, bg #1EBE5A, radius 10px */
+.btn-catalog-wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 163px;
+  height: 43px;
+  background-color: #1ebe5a;
+  color: #ffffff;
+  border-radius: 10px;
+  font-family: "Barlow", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.btn-catalog-wa:hover {
+  background-color: #17a44d;
+  transform: translateY(-1px);
+}
+
+/* ================= RESPONSIVE KATALOG ================= */
+@media (max-width: 1140px) {
+  .catalog-head-row,
+  .catalog-item {
+    grid-template-columns:
+      114px minmax(110px, 1fr) minmax(125px, 1fr) minmax(140px, 1.1fr)
+      minmax(90px, 0.85fr) 156px;
+    gap: 12px;
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .catalog-body {
+    padding: 14px 0 18px;
+  }
+
+  .catalog-col-head,
+  .catalog-cell {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 820px) {
+  .catalog-section {
+    padding: 52px 6% 72px; /* Selaras dengan padding 6% section sebelumnya */
+  }
+
+  .catalog-header {
+    margin-bottom: 28px;
+  }
+
+  .catalog-title {
+    font-size: clamp(1.85rem, 6.5vw, 40px);
+  }
+
+  .catalog-lead {
+    font-size: clamp(1.45rem, 5.2vw, 32px);
+  }
+
+  .catalog-box {
+    min-height: auto;
+    border-radius: 18px;
+    background-color: transparent;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  /* Sembunyikan header tabel desktop di HP karena tiap kartu sudah punya label */
+  .catalog-head-row {
+    display: none;
+  }
+
+  .catalog-body {
+    padding: 0;
+    gap: 16px;
+  }
+
+  .catalog-item {
+    display: grid;
+    grid-template-columns: 114px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px 16px;
+    background-color: #e3d3be;
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: 0 6px 16px rgba(61, 48, 41, 0.12);
+  }
+
+  .catalog-thumb-wrap {
+    grid-row: span 2;
+    width: 114px;
+    height: 78px;
+    border-radius: 10px;
+  }
+
+  .catalog-cell {
+    font-size: 16px;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .catalog-cell::before {
+    content: attr(data-label);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #3d3029;
+    opacity: 0.75;
+  }
+
+  .catalog-name {
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .catalog-size,
+  .catalog-price,
+  .catalog-stock {
+    grid-column: 1 / -1;
+    padding-top: 8px;
+    border-top: 1px solid rgba(61, 48, 41, 0.14);
+  }
+
+  .catalog-action {
+    grid-column: 1 / -1;
+    justify-content: stretch;
+    padding-top: 4px;
+  }
+
+  .btn-catalog-wa {
+    width: 100%;
+    height: 43px;
+  }
+}
+
+@media (max-width: 480px) {
+  .catalog-section {
+    padding: 44px 6% 60px;
+  }
+
+  .catalog-item {
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .catalog-name {
+    font-size: 18.5px;
+  }
+}
+/* ================= PASAR KAMI SECTION ================= */
+.market-section {
+  background-color: #f5efe6;
+  padding: 80px 5% 92px;
+}
+
+.market-container {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.market-header {
+  text-align: center;
+  margin-bottom: 44px;
+}
+
+/* Judul Section: #B5532F, 40px SemiBold, Barlow */
+.market-title {
+  font-family: "Barlow", sans-serif;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #b5532f;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+/* Subjudul Section: #3D3029, 16px Regular, Barlow */
+.market-subtitle {
+  font-family: "Barlow", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: #3d3029;
+}
+
+/* Pembungkus 2 Elemen Tersambung + Badge Facebook */
+.market-card-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 904px; /* 433px + 471px */
+  margin: 0 auto;
+}
+
+/* Logo Facebook di atas kiri */
+.market-fb-badge {
+  position: absolute;
+  top: -18px;
+  left: -18px;
+  z-index: 6;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background-color: #0829e6;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 14px rgba(8, 41, 230, 0.25);
+}
+
+.market-fb-badge svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Dua Elemen Menyatu (433px di kiri + 471px di kanan) */
+.market-split {
+  display: grid;
+  grid-template-columns: minmax(0, 433px) minmax(0, 471px);
+  align-items: stretch;
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 10px 24px rgba(61, 48, 41, 0.12);
+}
+
+/* Panel Kiri: 433 x 400, radius kiri atas 10px & kiri bawah 10px */
+.market-info {
+  width: 100%;
+  max-width: 433px;
+  min-height: 400px;
+  background-color: #ffffff;
+  border-radius: 10px 0 0 10px;
+  padding: 32px 34px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Judul dalam elemen: #B5532F, 24px */
+.market-heading {
+  font-family: "Barlow", sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #b5532f;
+  margin-bottom: 2px;
+}
+
+/* Subjudul dalam elemen: #3D3029, 15px */
+.market-sub {
+  font-family: "Barlow", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: #3d3029;
+  margin-bottom: 18px;
+}
+
+/* Isi teks utama dalam elemen: #3D3029, 24px */
+.market-desc {
+  font-family: "Barlow", sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.22;
+  color: #3d3029;
+  margin-bottom: 22px;
+}
+
+/* Tombol Buka Katalog di FB: 228 x 64, radius 10px, warna #0057C9 */
+.btn-market-fb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 228px;
+  height: 64px;
+  background-color: #0057c9;
+  color: #ffffff;
+  border-radius: 10px;
+  font-family: "Barlow", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  padding: 0 14px;
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.btn-market-fb:hover {
+  background-color: #0044a1;
+  transform: translateY(-1px);
+}
+
+.btn-market-arrow {
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* Foto Kanan Tersambung: ukuran 471 x 409 */
+.market-media {
+  width: 100%;
+  max-width: 471px;
+  height: 409px;
+  overflow: hidden;
+  background-color: #e6ddd2;
+  border-radius: 0 10px 10px 0;
+}
+
+.market-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ================= RESPONSIVE PASAR KAMI ================= */
+@media (max-width: 980px) {
+  .market-card-wrap {
+    max-width: 680px;
+  }
+
+  .market-fb-badge {
+    top: -14px;
+    left: 16px;
+  }
+
+  .market-split {
+    grid-template-columns: 1fr;
+  }
+
+  .market-info {
+    max-width: 100%;
+    min-height: auto;
+    border-radius: 12px 12px 0 0;
+    padding: 34px 28px 28px;
+    gap: 8px;
+  }
+
+  .market-desc {
+    font-size: 20px;
+    line-height: 1.35;
+  }
+
+  .market-media {
+    max-width: 100%;
+    height: 300px;
+    border-radius: 0 0 12px 12px;
+  }
+}
+
+@media (max-width: 820px) {
+  .market-section {
+    padding: 52px 6% 72px; /* Selaras dengan padding 6% section sebelumnya */
+  }
+
+  .market-header {
+    margin-bottom: 32px;
+  }
+
+  .market-title {
+    font-size: clamp(1.85rem, 6.5vw, 40px);
+  }
+
+  .market-subtitle br {
+    display: none;
+  }
+
+  .market-info {
+    padding: 32px 20px 24px;
+  }
+
+  .market-heading {
+    font-size: 21px;
+  }
+
+  .market-desc {
+    font-size: 18px;
+    line-height: 1.4;
+    margin-bottom: 18px;
+  }
+
+  .btn-market-fb {
+    width: 100%;
+    max-width: 260px;
+    height: 54px;
+  }
+
+  .market-media {
+    height: 230px;
+  }
+}
+
+@media (max-width: 480px) {
+  .market-section {
+    padding: 44px 6% 60px;
+  }
+
+  .market-fb-badge {
+    width: 38px;
+    height: 38px;
+    top: -14px;
+    left: 14px;
+  }
+
+  .market-fb-badge svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .market-info {
+    padding: 28px 18px 22px;
+  }
+
+  .market-desc {
+    font-size: 16.5px;
+  }
+
+  .btn-market-fb {
+    max-width: 100%;
+    height: 50px;
+    font-size: 14.5px;
+  }
+
+  .market-media {
+    height: 195px;
+  }
+}
+/* ================= TESTIMONI SECTION ================= */
+.testimonial-section {
+  background-color: #f5efe6;
+  padding: 80px 5% 92px;
+}
+
+.testimonial-container {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.testimonial-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+/* Judul Section: #B5532F, 40px SemiBold, Barlow */
+.testimonial-title {
+  font-family: "Barlow", sans-serif;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #b5532f;
+  text-transform: uppercase;
+}
+
+/* Wadah Putih Utama: 1190 x 373, radius 20px, drop shadow x=5 y=10 */
+.testimonial-showcase {
+  position: relative;
+  width: 100%;
+  max-width: 1190px;
+  min-height: 373px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 5px 10px 24px rgba(61, 48, 41, 0.14);
+  padding: 36px 88px 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.testimonial-viewport {
+  width: 100%;
+  overflow: hidden;
+}
+
+.testimonial-track {
+  display: flex;
+  transition: transform 0.42s cubic-bezier(0.25, 0.8, 0.25, 1);
+  will-change: transform;
+}
+
+.testimonial-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 16px;
+}
+
+/* Bintang Rating: ukuran 43.73 x 41.85, warna #B5532F */
+.testimonial-stars {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.testimonial-stars svg {
+  width: 43.73px;
+  height: 41.85px;
+  fill: #b5532f;
+  stroke: #2b211c;
+  stroke-width: 1.2;
+}
+
+/* Tulisan Pelanggan: #3D3029, 40px SemiBold */
+.testimonial-quote {
+  font-family: "Barlow", sans-serif;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.22;
+  color: #3d3029;
+  max-width: 860px;
+  margin: 0 auto 28px;
+}
+
+/* Elemen Akun Pelanggan: #3D3029, ukuran 288 x 50, radius 20px */
+.testimonial-author-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 288px;
+  min-height: 50px;
+  padding: 3px 20px 3px 10px;
+  background-color: #3d3029;
+  border-radius: 20px;
+  text-align: left;
+}
+
+/* Foto Profil Bulat: 47 x 44 */
+.testimonial-avatar {
+  width: 47px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  background-color: #b5532f;
+}
+
+.testimonial-author-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+/* Nama Pelanggan: putih Bold, ukuran 20px */
+.testimonial-author-name {
+  font-family: "Barlow", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+/* Subnama Pelanggan: putih Regular, ukuran 15px */
+.testimonial-author-role {
+  font-family: "Barlow", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: #ffffff;
+  opacity: 0.92;
+}
+
+/* Tombol Geser Kiri & Kanan: 64.45 x 65.44, aksen hitam */
+.testimonial-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 64.45px;
+  height: 65.44px;
+  border-radius: 50%;
+  border: 1.5px solid #000000;
+  background-color: rgba(0, 0, 0, 0.14);
+  color: #000000;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    opacity 0.2s ease,
+    transform 0.15s ease;
+}
+
+.testimonial-prev {
+  left: -32px;
+}
+
+.testimonial-next {
+  right: -32px;
+}
+
+.testimonial-nav-btn svg {
+  width: 26px;
+  height: 26px;
+}
+
+.testimonial-nav-btn:hover:not(:disabled) {
+  background-color: #000000;
+  color: #ffffff;
+  transform: translateY(-50%) scale(1.04);
+}
+
+.testimonial-nav-btn:disabled {
+  opacity: 0.28;
+  cursor: default;
+  border-color: rgba(0, 0, 0, 0.45);
+}
+
+/* Titik Indikator Slide di Bawah Wadah */
+.testimonial-dots {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 5;
+}
+
+.testimonial-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background-color: rgba(61, 48, 41, 0.25);
+  cursor: pointer;
+  transition:
+    width 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.testimonial-dot.active {
+  width: 24px;
+  border-radius: 999px;
+  background-color: #b5532f;
+}
+
+/* ================= RESPONSIVE TESTIMONI ================= */
+@media (max-width: 1260px) {
+  .testimonial-showcase {
+    padding: 36px 76px 46px;
+  }
+
+  .testimonial-prev {
+    left: 12px;
+  }
+
+  .testimonial-next {
+    right: 12px;
+  }
+}
+
+@media (max-width: 980px) {
+  .testimonial-quote {
+    font-size: clamp(1.5rem, 3.6vw, 34px);
+  }
+
+  .testimonial-nav-btn {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+@media (max-width: 820px) {
+  .testimonial-section {
+    padding: 52px 6% 72px; /* Selaras dengan padding 6% section sebelumnya */
+  }
+
+  .testimonial-header {
+    margin-bottom: 28px;
+  }
+
+  .testimonial-title {
+    font-size: clamp(1.85rem, 6.5vw, 40px);
+  }
+
+  .testimonial-showcase {
+    min-height: auto;
+    padding: 28px 20px 56px;
+    border-radius: 18px;
+    box-shadow: 4px 8px 18px rgba(61, 48, 41, 0.14);
+  }
+
+  .testimonial-slide {
+    padding: 0 6px;
+  }
+
+  .testimonial-stars {
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+
+  .testimonial-stars svg {
+    width: 30px;
+    height: 29px;
+  }
+
+  .testimonial-quote {
+    font-size: clamp(1.3rem, 5.2vw, 24px);
+    line-height: 1.32;
+    margin-bottom: 22px;
+  }
+
+  .testimonial-author-pill {
+    min-width: auto;
+    max-width: 100%;
+    padding: 5px 16px 5px 8px;
+  }
+
+  .testimonial-avatar {
+    width: 40px;
+    height: 38px;
+  }
+
+  .testimonial-author-name {
+    font-size: 17px;
+  }
+
+  .testimonial-author-role {
+    font-size: 13.5px;
+  }
+
+  /* Tombol geser pindah ke pojok bawah kiri-kanan sejajar titik indikator agar tidak menutupi teks */
+  .testimonial-nav-btn {
+    top: auto;
+    bottom: 10px;
+    transform: none;
+    width: 38px;
+    height: 38px;
+  }
+
+  .testimonial-nav-btn:hover:not(:disabled) {
+    transform: scale(1.04);
+  }
+
+  .testimonial-prev {
+    left: 18px;
+  }
+
+  .testimonial-next {
+    right: 18px;
+  }
+
+  .testimonial-nav-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .testimonial-dots {
+    bottom: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .testimonial-section {
+    padding: 44px 6% 60px;
+  }
+
+  .testimonial-showcase {
+    padding: 24px 16px 54px;
+    border-radius: 16px;
+  }
+
+  .testimonial-stars svg {
+    width: 26px;
+    height: 25px;
+  }
+
+  .testimonial-quote {
+    font-size: 1.2rem;
+  }
+
+  .testimonial-author-name {
+    font-size: 16px;
+  }
+
+  .testimonial-author-role {
+    font-size: 13px;
+  }
+}
+/* ================= BLOG SECTION ================= */
+.blog-section {
+  background-color: #f5efe6;
+  padding: 80px 5% 92px;
+}
+
+.blog-container {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.blog-header {
+  text-align: center;
+  margin-bottom: 44px;
+}
+
+/* Judul Section: #B5532F, 40px SemiBold, Barlow */
+.blog-title {
+  font-family: "Barlow", sans-serif;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #b5532f;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+/* Subjudul Section: #3D3029, 24px, Barlow */
+.blog-subtitle {
+  font-family: "Barlow", sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: #3d3029;
+}
+
+/* 2 Elemen Terhubung: 433 + 433 = 866px */
+.blog-featured-card {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 433px));
+  justify-content: center;
+  align-items: stretch;
+  width: 100%;
+  max-width: 866px;
+  margin: 0 auto;
+  box-shadow: 0 10px 24px rgba(61, 48, 41, 0.14);
+  border-radius: 20px;
+}
+
+/* Foto Kiri: 433 x 400, radius kiri atas 20px & kiri bawah 20px */
+.blog-media {
+  width: 100%;
+  max-width: 433px;
+  height: 400px;
+  border-radius: 20px 0 0 20px;
+  overflow: hidden;
+  background-color: #dcd4ca;
+}
+
+.blog-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.blog-featured-card:hover .blog-photo {
+  transform: scale(1.03);
+}
+
+/* Panel Kanan: #3D3029, 433 x 400, radius kanan atas 20px & kanan bawah 20px */
+.blog-panel {
+  width: 100%;
+  max-width: 433px;
+  min-height: 400px;
+  background-color: #3d3029;
+  border-radius: 0 20px 20px 0;
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* Elemen Badge Panduan: #B5532F, 104 x 22, teks #E3D3BE ukuran 16px */
+.blog-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 104px;
+  height: 22px;
+  padding: 0 12px;
+  background-color: #b5532f;
+  border-radius: 20px;
+  font-family: "Barlow", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  color: #e3d3be;
+  margin-bottom: 14px;
+}
+
+/* Judul dalam elemen: #E3D3BE, 32px Bold */
+.blog-card-title {
+  font-family: "Barlow", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #e3d3be;
+  margin-bottom: 12px;
+}
+
+/* Subteks dalam elemen: #E3D3BE, 20px Medium */
+.blog-card-desc {
+  font-family: "Barlow", sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #e3d3be;
+  margin-bottom: 14px;
+}
+
+/* Tanggal & menit baca: #E3D3BE, 15px Medium */
+.blog-meta {
+  font-family: "Barlow", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #e3d3be;
+  opacity: 0.9;
+  margin-bottom: 22px;
+}
+
+/* Tombol Baca artikel: 186 x 51, radius 10px, bg #B5532F, teks & panah putih 20px Bold */
+.btn-read-article {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 186px;
+  height: 51px;
+  background-color: #b5532f;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-family: "Barlow", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.btn-read-article:hover {
+  background-color: #9b4425;
+  transform: translateY(-1px);
+}
+
+.btn-read-arrow {
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* ================= TAMPILAN BACA ARTIKEL (MODAL) ================= */
+.article-modal[hidden] {
+  display: none;
+}
+
+.article-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 5%;
+}
+
+.article-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(43, 33, 28, 0.72);
+  backdrop-filter: blur(2px);
+}
+
+.article-modal-dialog {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 860px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background-color: #f5efe6;
+  color: #3d3029;
+  border-radius: 20px;
+  border: 2px solid #e3d3be;
+  box-shadow: 0 20px 48px rgba(43, 33, 28, 0.35);
+}
+
+.article-reader-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background-color: #f5efe6;
+  border-bottom: 1px solid #e3d3be;
+  padding: 16px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.article-reader-badge {
+  display: inline-flex;
+  align-items: center;
+  background-color: #e3d3be;
+  color: #3d3029;
+  font-family: "Barlow", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.article-close-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background-color: #b5532f;
+  color: #ffffff;
+  font-family: "Barlow", sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.article-close-btn:hover {
+  background-color: #9b4425;
+  transform: scale(1.05);
+}
+
+.article-reader-body {
+  padding: 32px 40px 40px;
+}
+
+.article-reader-header {
+  margin-bottom: 24px;
+}
+
+.article-reader-title {
+  font-family: "Barlow", sans-serif;
+  font-size: clamp(1.75rem, 3.6vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.18;
+  color: #b5532f;
+  margin-bottom: 10px;
+}
+
+.article-reader-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: "Barlow", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: #3d3029;
+}
+
+.article-inline-figure {
+  margin: 24px 0;
+  background-color: #e3d3be;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(61, 48, 41, 0.1);
+}
+
+.article-inline-img {
+  width: 100%;
+  height: 290px;
+  object-fit: cover;
+  display: block;
+}
+
+.article-inline-caption {
+  padding: 12px 18px;
+  font-family: "Barlow", sans-serif;
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #3d3029;
+  text-align: left;
+}
+
+/* Isi artikel rata kiri-kanan dengan warna font #3D3029 */
+.article-prose {
+  font-family: "Barlow", sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.68;
+  color: #3d3029;
+  text-align: justify;
+}
+
+.article-prose p {
+  margin-bottom: 18px;
+}
+
+.article-prose h3 {
+  font-family: "Barlow", sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #b5532f;
+  text-align: left;
+  margin: 28px 0 12px;
+}
+
+.article-callout {
+  margin: 24px 0;
+  padding: 18px 20px;
+  background-color: #e3d3be;
+  border-left: 5px solid #b5532f;
+  border-radius: 12px;
+  font-family: "Barlow", sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  color: #3d3029;
+  text-align: justify;
+}
+
+.article-reader-footer {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid #e3d3be;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.btn-article-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 22px;
+  background-color: #b5532f;
+  color: #ffffff;
+  border-radius: 10px;
+  font-family: "Barlow", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.btn-article-cta:hover {
+  background-color: #9b4425;
+}
+
+.btn-article-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 20px;
+  background-color: #e3d3be;
+  color: #3d3029;
+  border: none;
+  border-radius: 10px;
+  font-family: "Barlow", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-article-back:hover {
+  background-color: #d5c1a6;
+}
+
+/* ================= RESPONSIVE BLOG & BACA ARTIKEL ================= */
+@media (max-width: 960px) {
+  .blog-featured-card {
+    grid-template-columns: 1fr;
+    max-width: 540px;
+  }
+
+  .blog-media {
+    max-width: 100%;
+    height: 280px;
+    border-radius: 20px 20px 0 0;
+  }
+
+  .blog-panel {
+    max-width: 100%;
+    min-height: auto;
+    border-radius: 0 0 20px 20px;
+    padding: 26px 28px 30px;
+  }
+}
+
+@media (max-width: 820px) {
+  .blog-section {
+    padding: 52px 6% 72px; /* Selaras dengan padding 6% section sebelumnya */
+  }
+
+  .blog-header {
+    margin-bottom: 32px;
+  }
+
+  .blog-title {
+    font-size: clamp(1.85rem, 6.5vw, 40px);
+  }
+
+  .blog-subtitle {
+    font-size: clamp(1.1rem, 4.4vw, 24px);
+    line-height: 1.38;
+  }
+
+  .blog-subtitle br,
+  .blog-card-title br,
+  .blog-card-desc br {
+    display: none;
+  }
+
+  .blog-media {
+    height: 230px;
+  }
+
+  .blog-panel {
+    padding: 22px 20px 26px;
+  }
+
+  .blog-card-title {
+    font-size: 25px;
+    line-height: 1.22;
+  }
+
+  .blog-card-desc {
+    font-size: 17px;
+    line-height: 1.38;
+  }
+
+  .btn-read-article {
+    width: 100%;
+    max-width: 220px;
+    height: 48px;
+    font-size: 18px;
+  }
+
+  /* Responsif Modal Baca Artikel dengan padding 6% */
+  .article-modal {
+    padding: 16px 6%;
+  }
+
+  .article-reader-topbar {
+    padding: 14px 18px;
+  }
+
+  .article-reader-body {
+    padding: 22px 20px 28px;
+  }
+
+  .article-inline-img {
+    height: 210px;
+  }
+
+  .article-prose {
+    font-size: 16.5px;
+    line-height: 1.62;
+  }
+}
+
+@media (max-width: 480px) {
+  .blog-section {
+    padding: 44px 6% 60px;
+  }
+
+  .blog-media {
+    height: 200px;
+  }
+
+  .blog-card-title {
+    font-size: 22px;
+  }
+
+  .blog-card-desc {
+    font-size: 16px;
+  }
+
+  .btn-read-article {
+    max-width: 100%;
+  }
+
+  .article-reader-body {
+    padding: 18px 16px 24px;
+  }
+
+  .article-inline-img {
+    height: 185px;
+  }
+
+  .article-prose {
+    font-size: 16px;
+    text-align: left; /* Lebih nyaman di layar sangat sempit agar spasi kata tidak renggang */
+  }
+
+  .article-callout {
+    text-align: left;
+    font-size: 15.5px;
+  }
+
+  .btn-article-cta,
+  .btn-article-back {
+    width: 100%;
+  }
+}
+
+/* ================= KEUNGGULAN KAMI SECTION ================= */
+.specs-section {
+  background-color: #f5efe6;
+  padding: 80px 5% 92px;
+}
+
+.specs-container {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.specs-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+/* Judul Section: #B5532F, 40px SemiBold, Barlow */
+.specs-title {
+  font-family: "Barlow", sans-serif;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #b5532f;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+/* Subjudul Section: #3D3029, 24px Regular, Barlow */
+.specs-subtitle {
+  font-family: "Barlow", sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: #3d3029;
+}
+
+.specs-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 525px) minmax(0, 559px);
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+/* Barisan 7 Kotak Kiri (masing-masing 525 x 55, radius 20px) */
+.specs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 525px;
+}
+
+.spec-row {
+  width: 100%;
+  max-width: 525px;
+  height: 55px;
+  border: 1px solid #3d3029;
+  border-radius: 20px;
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background-color: transparent;
+  transition:
+    transform 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.spec-row:hover {
+  transform: translateX(4px);
+  background-color: rgba(227, 211, 190, 0.35);
+}
+
+/* Tulisan bagian kiri: #3D3029, ukuran 32px */
+.spec-label {
+  font-family: "Barlow", sans-serif;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1;
+  color: #3d3029;
+  white-space: nowrap;
+}
+
+/* Tulisan bagian kanan: #3D3029, ukuran 24px Medium */
+.spec-value {
+  font-family: "Barlow", sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1;
+  color: #3d3029;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Kolom Kanan: Batu Bata Interaktif (559 x 521) */
+.specs-visual-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 559px;
+}
+
+.brick-stage {
+  position: relative;
+  width: 100%;
+  max-width: 559px;
+  height: 521px;
+  perspective: 1100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  outline: none;
+}
+
+.brick-stage:active {
+  cursor: grabbing;
+}
+
+.brick-rotator {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  transition: transform 0.12s ease-out;
+  will-change: transform;
+}
+
+.brick-rotator.is-animating {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brick-photo {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 18px 22px rgba(43, 33, 28, 0.24));
+  pointer-events: none;
+}
+
+/* Label Panjang, Lebar, Tinggi dengan warna font hitam */
+.brick-dim-label {
+  position: absolute;
+  z-index: 4;
+  font-family: "Barlow", sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #000000;
+  pointer-events: none;
+  transition: transform 0.2s ease;
+}
+
+.dim-tinggi {
+  left: 16px;
+  top: 52%;
+  transform: translateY(-50%) rotate(-90deg);
+}
+
+.dim-lebar {
+  right: 46px;
+  top: 112px;
+  transform: rotate(32deg);
+}
+
+.dim-panjang {
+  right: 92px;
+  bottom: 92px;
+  transform: rotate(-16deg);
+}
+
+.brick-controls {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.brick-ctrl-btn {
+  border: none;
+  border-radius: 10px;
+  padding: 8px 16px;
+  background-color: #b5532f;
+  color: #ffffff;
+  font-family: "Barlow", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.brick-ctrl-btn:hover {
+  background-color: #9b4425;
+  transform: translateY(-1px);
+}
+
+.brick-ctrl-btn.is-secondary {
+  background-color: #e3d3be;
+  color: #3d3029;
+}
+
+.brick-ctrl-btn.is-secondary:hover {
+  background-color: #d4c0a5;
+}
+
+.brick-hint {
+  width: 100%;
+  text-align: center;
+  font-family: "Barlow", sans-serif;
+  font-size: 13.5px;
+  font-weight: 400;
+  color: #3d3029;
+  opacity: 0.8;
+}
+
+/* ================= RESPONSIVE KEUNGGULAN KAMI ================= */
+@media (max-width: 1060px) {
+  .specs-grid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 44px;
+  }
+
+  .specs-list {
+    max-width: 525px;
+  }
+
+  .specs-visual-col {
+    max-width: 559px;
+  }
+}
+
+@media (max-width: 820px) {
+  .specs-section {
+    padding: 52px 6% 72px; /* Selaras dengan padding 6% section sebelumnya */
+  }
+
+  .specs-header {
+    margin-bottom: 32px;
+  }
+
+  .specs-title {
+    font-size: clamp(1.85rem, 6.5vw, 40px);
+  }
+
+  .specs-subtitle {
+    font-size: clamp(1.1rem, 4.4vw, 24px);
+    line-height: 1.38;
+  }
+
+  .specs-list {
+    max-width: 100%;
+    gap: 12px;
+  }
+
+  .spec-row {
+    max-width: 100%;
+    height: 50px;
+    padding: 0 18px;
+    border-radius: 16px;
+  }
+
+  .spec-label {
+    font-size: 22px;
+  }
+
+  .spec-value {
+    font-size: 18px;
+  }
+
+  .brick-stage {
+    height: 360px;
+  }
+
+  .brick-rotator {
+    max-width: 300px;
+  }
+
+  .brick-dim-label {
+    font-size: 16px;
+  }
+
+  .dim-tinggi {
+    left: 6px;
+    top: 52%;
+  }
+
+  .dim-lebar {
+    right: 24px;
+    top: 68px;
+  }
+
+  .dim-panjang {
+    right: 52px;
+    bottom: 62px;
+  }
+}
+
+@media (max-width: 480px) {
+  .specs-section {
+    padding: 44px 6% 60px;
+  }
+
+  .spec-row {
+    height: 46px;
+    padding: 0 14px;
+    border-radius: 14px;
+  }
+
+  .spec-label {
+    font-size: 19px;
+  }
+
+  .spec-value {
+    font-size: 16px;
+  }
+
+  .brick-stage {
+    height: 300px;
+  }
+
+  .brick-rotator {
+    max-width: 245px;
+  }
+
+  .brick-dim-label {
+    font-size: 14.5px;
+  }
+
+  .dim-tinggi {
+    left: 2px;
+  }
+
+  .dim-lebar {
+    right: 14px;
+    top: 56px;
+  }
+
+  .dim-panjang {
+    right: 36px;
+    bottom: 50px;
+  }
+}
+/* ================= TIM KAMI SECTION ================= */
+.team-section {
+  background-color: #f5efe6;
+  padding: 80px 5% 92px;
+}
+
+.team-container {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.team-header {
+  text-align: center;
+  margin-bottom: 44px;
+}
+
+/* Judul Section: #B5532F, 40px Bold, Barlow */
+.team-title {
+  font-family: "Barlow", sans-serif;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #b5532f;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+/* Teks "Kenalan dengan tim Batu Mbay Jaya": #3D3029, 36px SemiBold */
+.team-lead {
+  font-family: "Barlow", sans-serif;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.22;
+  color: #3d3029;
+  margin-bottom: 6px;
+}
+
+/* Subjudul Section: #3D3029, 20px Regular */
+.team-subtitle {
+  font-family: "Barlow", sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: #3d3029;
+}
+
+/* Grid 3 Kartu (masing-masing 339 x 463) */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 339px));
+  justify-content: center;
+  gap: 32px;
+}
+
+/* Kartu Tim: 339 x 463, border radius kanan atas 20px & kiri atas 20px */
+.team-card {
+  width: 100%;
+  max-width: 339px;
+  min-height: 463px;
+  border-radius: 20px 20px 0 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 22px rgba(61, 48, 41, 0.14);
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.team-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 28px rgba(61, 48, 41, 0.2);
+}
+
+/* Area Foto di Atas (463px - 183px = 280px) */
+.team-photo-wrap {
+  width: 100%;
+  height: 280px;
+  background-color: #7c7a78;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.team-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.team-photo.is-portrait {
+  object-position: center top;
+}
+
+/* Panel Bawah Warna #3D3029: 339 x 183 */
+.team-panel {
+  width: 100%;
+  min-height: 183px;
+  background-color: #3d3029;
+  padding: 14px 18px 18px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  flex: 1;
+}
+
+/* Nama Anggota Tim: #E3D3BE, ukuran 30px */
+.team-member-name {
+  font-family: "Barlow", sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #e3d3be;
+  margin-bottom: 4px;
+}
+
+/* Peran / Jabatan: #F5EFE6, 15px Regular */
+.team-member-role {
+  font-family: "Barlow", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #f5efe6;
+  margin-bottom: 10px;
+}
+
+/* Deskripsi Tugas: #E3D3BE, ukuran 20px */
+.team-member-desc {
+  font-family: "Barlow", sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.22;
+  color: #e3d3be;
+  max-width: 302px;
+}
+
+/* ================= RESPONSIVE TIM KAMI ================= */
+@media (max-width: 1120px) {
+  .team-grid {
+    grid-template-columns: repeat(2, minmax(0, 339px));
+    gap: 28px;
+  }
+}
+
+@media (max-width: 820px) {
+  .team-section {
+    padding: 52px 6% 72px; /* Selaras dengan padding 6% section sebelumnya */
+  }
+
+  .team-header {
+    margin-bottom: 32px;
+  }
+
+  .team-title {
+    font-size: clamp(1.85rem, 6.5vw, 40px);
+  }
+
+  .team-lead {
+    font-size: clamp(1.45rem, 5.8vw, 36px);
+    line-height: 1.25;
+  }
+
+  .team-subtitle {
+    font-size: clamp(1rem, 4vw, 20px);
+    line-height: 1.4;
+  }
+
+  .team-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    justify-items: center;
+  }
+
+  .team-card {
+    max-width: 360px;
+    min-height: auto;
+  }
+
+  .team-photo-wrap {
+    height: 260px;
+  }
+
+  .team-member-name {
+    font-size: 26px;
+  }
+
+  .team-member-desc {
+    font-size: 17px;
+    line-height: 1.32;
+  }
+}
+
+@media (max-width: 480px) {
+  .team-section {
+    padding: 44px 6% 60px;
+  }
+
+  .team-card {
+    max-width: 100%;
+  }
+
+  .team-photo-wrap {
+    height: 240px;
+  }
+
+  .team-panel {
+    padding: 16px 14px 20px;
+  }
+
+  .team-member-name {
+    font-size: 23px;
+  }
+
+  .team-member-desc {
+    font-size: 16px;
+  }
+}
+/* ================= PORTOFOLIO SECTION ================= */
+.portfolio-section {
+  background-color: #f5efe6;
+  padding: 80px 5% 92px;
+}
+
+.portfolio-container {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.portfolio-header {
+  text-align: center;
+  margin-bottom: 44px;
+}
+
+/* Judul Section: #B5532F, 40px Bold, Barlow */
+.portfolio-title {
+  font-family: "Barlow", sans-serif;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #b5532f;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+/* Teks Bagian Bawah Judul: #3D3029, 32px SemiBold */
+.portfolio-lead {
+  font-family: "Barlow", sans-serif;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #3d3029;
+  margin-bottom: 4px;
+}
+
+/* Subjudul: #3D3029, 24px Medium */
+.portfolio-subtitle {
+  font-family: "Barlow", sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #3d3029;
+}
+
+/* Grid 3 Kartu (masing-masing 405 x 463) */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 405px));
+  justify-content: center;
+  gap: 24px;
+}
+
+/* Kartu Portofolio: 405 x 463, radius kanan atas 20px & kiri atas 20px */
+.portfolio-card {
+  width: 100%;
+  max-width: 405px;
+  min-height: 463px;
+  border-radius: 20px 20px 0 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 22px rgba(61, 48, 41, 0.14);
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.portfolio-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 28px rgba(61, 48, 41, 0.2);
+}
+
+/* Area Foto di Atas Kartu (463px - 111px = 352px) */
+.portfolio-photo-wrap {
+  width: 100%;
+  height: 352px;
+  background-color: #dcd4ca;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.portfolio-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.portfolio-card:hover .portfolio-photo {
+  transform: scale(1.04);
+}
+
+/* Panel Bawah Warna #3D3029: 405 x 111 */
+.portfolio-panel {
+  width: 100%;
+  min-height: 111px;
+  background-color: #3d3029;
+  padding: 6px 14px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  flex: 1;
+}
+
+/* Kalimat Paling Atas di Panel: #F5EFE6, ukuran 15px */
+.portfolio-category {
+  font-family: "Barlow", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: #f5efe6;
+  margin-bottom: 2px;
+}
+
+/* Judul Proyek: #E3D3BE, 24px SemiBold */
+.portfolio-project-name {
+  font-family: "Barlow", sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #e3d3be;
+  margin-bottom: 3px;
+}
+
+/* Subjudul / Lokasi & Tahun + Spesifikasi: #E3D3BE, ukuran 15px */
+.portfolio-meta {
+  font-family: "Barlow", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: #e3d3be;
+}
+
+.portfolio-spec {
+  font-family: "Barlow", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: #e3d3be;
+}
+
+/* ================= RESPONSIVE PORTOFOLIO ================= */
+@media (max-width: 1240px) {
+  .portfolio-grid {
+    grid-template-columns: repeat(2, minmax(0, 405px));
+    gap: 24px;
+  }
+}
+
+@media (max-width: 820px) {
+  .portfolio-section {
+    padding: 52px 6% 72px; /* Selaras dengan padding 6% section sebelumnya */
+  }
+
+  .portfolio-header {
+    margin-bottom: 32px;
+  }
+
+  .portfolio-title {
+    font-size: clamp(1.85rem, 6.5vw, 40px);
+  }
+
+  .portfolio-lead {
+    font-size: clamp(1.4rem, 5.4vw, 32px);
+    line-height: 1.25;
+  }
+
+  .portfolio-subtitle {
+    font-size: clamp(1.05rem, 4.2vw, 24px);
+    line-height: 1.38;
+  }
+
+  .portfolio-subtitle br {
+    display: none;
+  }
+
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    justify-items: center;
+  }
+
+  .portfolio-card {
+    max-width: 420px;
+    min-height: auto;
+  }
+
+  .portfolio-photo-wrap {
+    height: 270px;
+  }
+
+  .portfolio-panel {
+    min-height: auto;
+    padding: 12px 16px 14px;
+  }
+
+  .portfolio-project-name {
+    font-size: 21px;
+    margin-bottom: 4px;
+  }
+
+  .portfolio-meta,
+  .portfolio-spec {
+    font-size: 14px;
+    line-height: 1.35;
+  }
+}
+
+@media (max-width: 480px) {
+  .portfolio-section {
+    padding: 44px 6% 60px;
+  }
+
+  .portfolio-card {
+    max-width: 100%;
+  }
+
+  .portfolio-photo-wrap {
+    height: 235px;
+  }
+
+  .portfolio-panel {
+    padding: 12px 14px 14px;
+  }
+
+  .portfolio-project-name {
+    font-size: 20px;
+  }
+}
+/* ================= PARTNER KAMI SECTION ================= */
+.partner-section {
+  background-color: #f5efe6;
+  padding: 80px 5% 92px;
+}
+
+.partner-container {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+/* Wadah Konten Utama dengan Foto: 1258 x 485 */
+.partner-banner {
+  position: relative;
+  width: 100%;
+  max-width: 1258px;
+  min-height: 485px;
+  margin: 0 auto;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: #3d3029;
+  background-image: url("../img/partner-bg-bata.jpg");
+  background-size: cover;
+  background-position: center;
+  padding: 36px 40px 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 26px rgba(61, 48, 41, 0.16);
+}
+
+/* Overlay tipis agar teks #E3D3BE tetap tajam dan terbaca di atas foto */
+.partner-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(28, 20, 16, 0.56) 0%,
+    rgba(28, 20, 16, 0.34) 48%,
+    rgba(28, 20, 16, 0.28) 100%
+  );
+  z-index: 1;
+}
+
+.partner-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Baris Garis Kiri-Kanan + Logo Handshake */
+.partner-emblem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 10px;
+}
+
+/* Garis Kiri & Kanan: ukuran 185 x 9, warna #E3D3BE */
+.partner-line {
+  display: block;
+  width: 185px;
+  height: 9px;
+  background-color: #e3d3be;
+  border-radius: 2px;
+}
+
+/* Logo Handshake: ukuran 63 x 40, warna #E3D3BE */
+.partner-handshake {
+  width: 63px;
+  height: 40px;
+  color: #e3d3be;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.partner-handshake svg {
+  width: 63px;
+  height: 40px;
+}
+
+.partner-header {
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+/* Judul Section: warna #E3D3BE, ukuran 40px, Barlow */
+.partner-title {
+  font-family: "Barlow", sans-serif;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #e3d3be;
+  text-transform: uppercase;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  margin-bottom: 4px;
+}
+
+/* Subjudul Section: warna #E3D3BE, ukuran 16px, Barlow */
+.partner-subtitle {
+  font-family: "Barlow", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #e3d3be;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+}
+
+/* Grid 4 Kartu Logo: masing-masing 261 x 162 */
+.partner-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 261px));
+  justify-content: center;
+  gap: 24px;
+  width: 100%;
+}
+
+/* Kartu Logo: 261 x 162, radius 20px */
+.partner-card {
+  width: 100%;
+  max-width: 261px;
+  height: 162px;
+  background-color: #ffffff;
+  border-radius: 20px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(28, 20, 16, 0.24);
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.partner-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(28, 20, 16, 0.32);
+}
+
+.partner-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* ================= RESPONSIVE PARTNER KAMI ================= */
+@media (max-width: 1180px) {
+  .partner-banner {
+    min-height: auto;
+    padding: 36px 28px 42px;
+  }
+
+  .partner-grid {
+    grid-template-columns: repeat(2, minmax(0, 261px));
+    gap: 22px;
+  }
+}
+
+@media (max-width: 820px) {
+  .partner-section {
+    padding: 52px 6% 72px; /* Selaras dengan padding 6% section sebelumnya */
+  }
+
+  .partner-banner {
+    padding: 30px 20px 36px;
+    border-radius: 16px;
+  }
+
+  .partner-emblem {
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .partner-line {
+    width: 96px;
+    height: 7px;
+  }
+
+  .partner-handshake,
+  .partner-handshake svg {
+    width: 52px;
+    height: 34px;
+  }
+
+  .partner-header {
+    margin-bottom: 28px;
+  }
+
+  .partner-title {
+    font-size: clamp(1.85rem, 6.5vw, 40px);
+  }
+
+  .partner-subtitle {
+    font-size: 15px;
+  }
+
+  .partner-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .partner-card {
+    max-width: 100%;
+    height: 136px;
+    border-radius: 16px;
+    padding: 10px 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .partner-section {
+    padding: 44px 6% 60px;
+  }
+
+  .partner-banner {
+    padding: 26px 14px 30px;
+  }
+
+  .partner-line {
+    width: 58px;
+    height: 6px;
+  }
+
+  .partner-handshake,
+  .partner-handshake svg {
+    width: 44px;
+    height: 28px;
+  }
+
+  .partner-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .partner-card {
+    height: 132px;
+  }
+}
+/* ================= STATISTIK SECTION ================= */
+.stats-section {
+  background-color: #f5efe6;
+  padding: 80px 5% 92px;
+}
+
+.stats-container {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.stats-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+/* Judul Section: #B5532F, 40px Bold, Barlow */
+.stats-title {
+  font-family: "Barlow", sans-serif;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #b5532f;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+/* Teks Bagian Bawah Judul: #3D3029, 32px SemiBold */
+.stats-lead {
+  font-family: "Barlow", sans-serif;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.22;
+  color: #3d3029;
+  margin-bottom: 4px;
+}
+
+/* Subjudul: #3D3029, 24px */
+.stats-subtitle {
+  font-family: "Barlow", sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: #3d3029;
+}
+
+/* 4 Kartu Metrik: masing-masing 250 x 145, radius 20px */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 250px));
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.stat-card {
+  width: 100%;
+  max-width: 250px;
+  height: 145px;
+  background-color: #e3d3be;
+  border-radius: 20px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  box-shadow: 0 6px 14px rgba(61, 48, 41, 0.08);
+  transition: transform 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+}
+
+/* Angka dalam kartu: #3D3029, 32px Bold */
+.stat-number {
+  font-family: "Barlow", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #3d3029;
+  margin-bottom: 6px;
+}
+
+/* Teks kecil bagian bawah kartu: 20px Regular */
+.stat-label {
+  font-family: "Barlow", sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: #3d3029;
+}
+
+/* ================= WADAH GRAFIK TAHUNAN ================= */
+.chart-card {
+  width: 100%;
+  max-width: 1136px;
+  min-height: 392px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 5px 10px 24px rgba(61, 48, 41, 0.14);
+  padding: 20px 28px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.chart-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.chart-heading-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Judul "Grafik Penjualan Bulanan": #3D3029, 20px Medium */
+.chart-heading {
+  font-family: "Barlow", sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #3d3029;
+}
+
+.chart-year-pill {
+  display: inline-flex;
+  align-items: center;
+  background-color: #b5532f;
+  color: #ffffff;
+  font-family: "Barlow", sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+/* Tombol Ganti 2 Lembar Tahun (2025 & 2026) */
+.chart-year-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chart-year-btn {
+  border: 1.5px solid #3d3029;
+  background-color: #3d3029;
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-family: "Barlow", sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.chart-year-btn:hover:not(:disabled) {
+  background-color: #b5532f;
+  border-color: #b5532f;
+}
+
+.chart-year-btn:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+}
+
+.chart-year-counter {
+  font-family: "Barlow", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #3d3029;
+  min-width: 78px;
+  text-align: center;
+}
+
+/* Baris Kontrol Bulan (Januari - Desember) */
+.chart-subbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.chart-range-label {
+  font-family: "Barlow", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #3d3029;
+  background-color: #f5efe6;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.chart-month-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.chart-nav-btn {
+  border: 1px solid #3d3029;
+  background-color: #f5efe6;
+  color: #3d3029;
+  border-radius: 8px;
+  padding: 5px 11px;
+  font-family: "Barlow", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.chart-nav-btn:hover:not(:disabled) {
+  background-color: #b5532f;
+  border-color: #b5532f;
+  color: #ffffff;
+}
+
+.chart-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Area Geser Grafik */
+.chart-scroll-stage {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  scrollbar-width: thin;
+  scrollbar-color: #b5532f #f5efe6;
+  padding: 10px 0 6px;
+  cursor: grab;
+  user-select: none;
+}
+
+.chart-scroll-stage:active {
+  cursor: grabbing;
+}
+
+.chart-inner {
+  width: 958px;
+  min-width: 958px;
+  margin: 0 auto;
+}
+
+/* Baris Batang Grafik */
+.chart-bars-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  height: 252px;
+  padding: 36px 6px 0;
+}
+
+.chart-bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 132px;
+  flex-shrink: 0;
+}
+
+/* Batang Grafik: lebar 132px di desktop */
+.chart-bar-box {
+  position: relative;
+  width: 132px;
+  height: var(--bar-height, 120px);
+  background-color: #e3d3be;
+  border: 1px solid #5a4b43;
+  transition:
+    height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.chart-bar-col:hover .chart-bar-box:not(.is-empty) {
+  background-color: #d6c0a4;
+  transform: translateY(-2px);
+}
+
+/* Bulan yang belum berjalan (Desember 2026): tanpa angka & batang kosong */
+.chart-bar-box.is-empty {
+  height: 0;
+  min-height: 0;
+  background-color: transparent;
+  border: none;
+}
+
+.chart-bar-value {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: "Barlow", sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #3d3029;
+  white-space: nowrap;
+}
+
+/* Nama Bulan di Bawah Batang: warna font #3D3029, ukuran 16px Regular */
+.chart-month-label {
+  font-family: "Barlow", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #3d3029;
+  margin-top: 8px;
+  text-align: center;
+}
+
+/* Garis di Bawah Nama Bulan: ukuran 958 x 1, warna #3D3029 */
+.chart-baseline {
+  width: 958px;
+  height: 1px;
+  background-color: #3d3029;
+  margin-top: 8px;
+}
+
+/* ================= RESPONSIVE GRAFIK TAHUNAN ================= */
+@media (max-width: 1120px) {
+  .chart-card {
+    min-height: auto;
+    padding: 20px 22px 24px;
+  }
+}
+
+@media (max-width: 820px) {
+  .chart-card {
+    padding: 18px 16px 20px;
+    border-radius: 18px;
+    box-shadow: 4px 8px 18px rgba(61, 48, 41, 0.14);
+  }
+
+  .chart-inner {
+    width: 660px;
+    min-width: 660px;
+  }
+
+  .chart-baseline {
+    width: 660px;
+  }
+
+  .chart-bars-row {
+    gap: 14px;
+    height: 220px;
+    padding-top: 32px;
+  }
+  .chart-bar-col,
+  .chart-bar-box {
+    width: 94px;
+  }
+
+  .chart-month-label {
+    font-size: 14.5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .chart-topbar,
+  .chart-subbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .chart-year-controls,
+  .chart-month-controls {
+    width: 100%;
+  }
+
+  .chart-year-btn,
+  .chart-nav-btn {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+}
+
+@media (max-width: 820px) {
+  .stats-section {
+    padding: 52px 6% 72px; /* Selaras dengan padding 6% section sebelumnya */
+  }
+
+  .stats-header {
+    margin-bottom: 30px;
+  }
+
+  .stats-title {
+    font-size: clamp(1.85rem, 6.5vw, 40px);
+  }
+
+  .stats-lead {
+    font-size: clamp(1.4rem, 5.4vw, 32px);
+  }
+
+  .stats-subtitle {
+    font-size: clamp(1.05rem, 4.2vw, 24px);
+    line-height: 1.35;
+  }
+
+  .stats-subtitle br {
+    display: none;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .stat-card {
+    max-width: 100%;
+    height: auto;
+    min-height: 124px;
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .stat-number {
+    font-size: 26px;
+  }
+
+  .stat-label {
+    font-size: 16px;
+    line-height: 1.25;
+  }
+
+  .chart-card {
+    padding: 18px 16px 20px;
+    border-radius: 18px;
+    box-shadow: 4px 8px 18px rgba(61, 48, 41, 0.14);
+  }
+
+  .chart-inner {
+    width: 660px;
+    min-width: 660px;
+  }
+
+  .chart-baseline {
+    width: 660px;
+  }
+
+  .chart-bars-row {
+    gap: 14px;
+    height: 210px;
+  }
+
+  .chart-bar-col,
+  .chart-bar-box {
+    width: 94px;
+  }
+
+  .chart-month-label {
+    font-size: 14.5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-section {
+    padding: 44px 6% 60px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .stat-card {
+    min-height: auto;
+    padding: 14px 16px;
+  }
+
+  .chart-topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .chart-controls {
+    width: 100%;
+  }
+
+  .chart-nav-btn {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+}
+/* ================= LOWONGAN PEKERJAAN SECTION ================= */
+.careers-section {
+  background-color: #f5efe6;
+  padding: 80px 5% 92px;
+}
+
+.careers-container {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.careers-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+/* Judul Section: #B5532F, 40px Bold, Barlow */
+.careers-title {
+  font-family: "Barlow", sans-serif;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #b5532f;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+/* Teks Bagian Bawah Judul: #3D3029, 32px SemiBold */
+.careers-lead {
+  font-family: "Barlow", sans-serif;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.22;
+  color: #3d3029;
+  margin-bottom: 4px;
+}
+
+/* Subjudul: #3D3029, 20px Regular */
+.careers-subtitle {
+  font-family: "Barlow", sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: #3d3029;
+}
+
+/* Wadah Putih Utama: 1136 x 448, radius 20px, drop shadow x=5 y=10 */
+.careers-showcase {
+  width: 100%;
+  max-width: 1136px;
+  min-height: 448px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 5px 10px 24px rgba(61, 48, 41, 0.14);
+  padding: 28px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.careers-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+/* Kartu Lowongan: #3D3029, ukuran 944 x 115 */
+.career-card {
+  width: 100%;
+  max-width: 944px;
+  min-height: 115px;
+  background-color: #3d3029;
+  border-radius: 10px;
+  padding: 14px 22px 14px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.career-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(61, 48, 41, 0.2);
+}
+
+.career-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Badge Kecil: #B5532F, 103 x 22, radius 20px, teks #E3D3BE ukuran 16px Regular */
+.career-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 103px;
+  height: 22px;
+  padding: 0 12px;
+  background-color: #b5532f;
+  border-radius: 20px;
+  font-family: "Barlow", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1;
+  color: #e3d3be;
+  margin-bottom: 4px;
+}
+
+/* Judul Posisi: #E3D3BE, 24px Bold */
+.career-role {
+  font-family: "Barlow", sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #e3d3be;
+  margin-bottom: 3px;
+}
+
+/* Teks Alamat & Kualifikasi: #E3D3BE, 20px Regular */
+.career-desc {
+  font-family: "Barlow", sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: #e3d3be;
+}
+
+/* Tombol Lamar via WhatsApp: 231 x 51, #1EBE5A, radius 10px, teks #FFFFFF 20px Bold */
+.btn-career-wa {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 231px;
+  height: 51px;
+  background-color: #1ebe5a;
+  color: #ffffff;
+  border-radius: 10px;
+  font-family: "Barlow", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.btn-career-wa:hover {
+  background-color: #17a44d;
+  transform: translateY(-1px);
+}
+
+/* ================= RESPONSIVE LOWONGAN PEKERJAAN ================= */
+@media (max-width: 1024px) {
+  .careers-showcase {
+    min-height: auto;
+    padding: 26px 24px;
+  }
+
+  .career-card {
+    padding: 16px 20px 16px 24px;
+  }
+}
+
+@media (max-width: 820px) {
+  .careers-section {
+    padding: 52px 6% 72px; /* Selaras dengan padding 6% section sebelumnya */
+  }
+
+  .careers-header {
+    margin-bottom: 30px;
+  }
+
+  .careers-title {
+    font-size: clamp(1.85rem, 6.5vw, 40px);
+  }
+
+  .careers-lead {
+    font-size: clamp(1.4rem, 5.4vw, 32px);
+  }
+
+  .careers-subtitle {
+    font-size: clamp(1rem, 4vw, 20px);
+  }
+
+  .careers-showcase {
+    padding: 20px 16px;
+    border-radius: 18px;
+    box-shadow: 4px 8px 18px rgba(61, 48, 41, 0.14);
+  }
+
+  .careers-list {
+    gap: 16px;
+  }
+
+  .career-card {
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: auto;
+    padding: 18px;
+    gap: 16px;
+  }
+
+  .career-role {
+    font-size: 22px;
+  }
+
+  .career-desc {
+    font-size: 16.5px;
+    line-height: 1.4;
+  }
+
+  .btn-career-wa {
+    width: 100%;
+    height: 46px;
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .careers-section {
+    padding: 44px 6% 60px;
+  }
+
+  .careers-showcase {
+    padding: 16px 14px;
+    border-radius: 16px;
+  }
+
+  .career-card {
+    padding: 16px;
+  }
+
+  .career-badge {
+    font-size: 14.5px;
+  }
+
+  .career-role {
+    font-size: 20px;
+  }
+
+  .career-desc {
+    font-size: 15.5px;
+  }
+
+  .btn-career-wa {
+    font-size: 17px;
+  }
+}
+/* ================= LOKASI SECTION ================= */
+.location-section {
+  background-color: #f5efe6;
+  padding: 80px 5% 92px;
+}
+
+.location-container {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.location-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+/* Judul Section: #B5532F, 40px Bold, Barlow */
+.location-title {
+  font-family: "Barlow", sans-serif;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #b5532f;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+/* Subjudul "Temukan kami di peta": #3D3029, 32px Bold */
+.location-lead {
+  font-family: "Barlow", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #3d3029;
+}
+
+/* Wadah Putih Utama: 1136 x 447, radius 20px, drop shadow x=5 y=10 */
+.location-showcase {
+  width: 100%;
+  max-width: 1136px;
+  min-height: 447px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 5px 10px 24px rgba(61, 48, 41, 0.14);
+  padding: 37px 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Frame Peta Asli: 910 x 373, border stroke 3px */
+.location-map-frame {
+  width: 100%;
+  max-width: 910px;
+  height: 373px;
+  border: 3px solid #1e1815;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: #ece6dc;
+}
+
+.location-map-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* ================= RESPONSIVE LOKASI ================= */
+@media (max-width: 1024px) {
+  .location-showcase {
+    min-height: auto;
+    padding: 28px;
+  }
+
+  .location-map-frame {
+    height: 340px;
+  }
+}
+
+@media (max-width: 820px) {
+  .location-section {
+    padding: 52px 6% 72px; /* Selaras dengan padding 6% section sebelumnya */
+  }
+
+  .location-header {
+    margin-bottom: 28px;
+  }
+
+  .location-title {
+    font-size: clamp(1.85rem, 6.5vw, 40px);
+  }
+
+  .location-lead {
+    font-size: clamp(1.4rem, 5.4vw, 32px);
+  }
+
+  .location-showcase {
+    padding: 18px 16px;
+    border-radius: 18px;
+    box-shadow: 4px 8px 18px rgba(61, 48, 41, 0.14);
+  }
+
+  .location-map-frame {
+    height: 280px;
+    border-width: 3px;
+    border-radius: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .location-section {
+    padding: 44px 6% 60px;
+  }
+
+  .location-showcase {
+    padding: 14px 12px;
+    border-radius: 16px;
+  }
+
+  .location-map-frame {
+    height: 240px;
+    border-radius: 12px;
+  }
+}
+/* ================= KONTAK SECTION ================= */
+.contact-section {
+  background-color: #f5efe6;
+  padding: 80px 5% 92px;
+}
+
+.contact-container {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.contact-header {
+  text-align: center;
+  margin-bottom: 44px;
+}
+
+/* Judul Section: #B5532F, 40px Bold, Barlow */
+.contact-title {
+  font-family: "Barlow", sans-serif;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #b5532f;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+/* Teks di bawah judul: #3D3029, 32px Medium */
+.contact-subtitle {
+  font-family: "Barlow", sans-serif;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #3d3029;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 525px) minmax(0, 494px);
+  justify-content: center;
+  align-items: start;
+  gap: 72px;
+}
+
+/* Kolom Kiri */
+.contact-left {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 525px;
+}
+
+/* Kartu WhatsApp / Telepon / Email: 525 x 85, radius 10px */
+.contact-info-card {
+  width: 100%;
+  max-width: 525px;
+  min-height: 85px;
+  background-color: #3d3029;
+  border-radius: 10px;
+  padding: 14px 20px 14px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  box-shadow: 0 6px 16px rgba(61, 48, 41, 0.12);
+}
+
+.contact-info-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Judul kotak: #E3D3BE, ukuran 18px */
+.contact-card-label {
+  font-family: "Barlow", sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: #e3d3be;
+}
+
+/* Teks inti kotak: #E3D3BE, ukuran 24px Medium */
+.contact-card-value {
+  font-family: "Barlow", sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #e3d3be;
+  word-break: break-word;
+}
+
+/* Tombol WhatsApp / Telepon / Email: 100 x 40, radius 10px, teks putih 18px Medium */
+.contact-action-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 100px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  color: #ffffff;
+  font-family: "Barlow", sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.contact-action-btn:hover {
+  transform: translateY(-1px);
+}
+
+.contact-action-btn.is-wa,
+.contact-action-btn.is-tel {
+  background-color: #1ebe5a;
+}
+
+.contact-action-btn.is-wa:hover,
+.contact-action-btn.is-tel:hover {
+  background-color: #17a44d;
+}
+
+.contact-action-btn.is-email {
+  background-color: #6b625b;
+}
+
+.contact-action-btn.is-email:hover {
+  background-color: #58504a;
+}
+
+/* Kartu Jam Layanan: 525 x 126, radius 20px */
+.contact-hours-card {
+  width: 100%;
+  max-width: 525px;
+  min-height: 126px;
+  margin-top: 8px;
+  background-color: #3d3029;
+  border-radius: 20px;
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: 0 6px 16px rgba(61, 48, 41, 0.12);
+}
+
+/* Judul jam layanan: #E3D3BE, 18px Medium */
+.contact-hours-label {
+  font-family: "Barlow", sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #e3d3be;
+}
+
+/* Isi jam layanan: #E3D3BE, 24px Medium */
+.contact-hours-value {
+  font-family: "Barlow", sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #e3d3be;
+}
+
+/* Kolom Kanan: Wadah Kontak 494 x 521, radius 20px, warna #D9D9D9 */
+.contact-form-panel {
+  width: 100%;
+  max-width: 494px;
+  min-height: 521px;
+  background-color: #d9d9d9;
+  border-radius: 20px;
+  padding: 24px 22px 24px;
+  box-shadow: 0 8px 20px rgba(61, 48, 41, 0.1);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Judul form di atas: #3D3029, SemiBold */
+.contact-form-heading {
+  font-family: "Barlow", sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #3d3029;
+  margin-bottom: 14px;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.contact-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Judul masing-masing kartu input: #3D3029, ukuran 20px */
+.contact-field-label {
+  font-family: "Barlow", sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: #3d3029;
+}
+
+/* Kartu input nama & nomor WhatsApp: 450 x 50, radius 20px */
+.contact-input-single {
+  width: 100%;
+  max-width: 450px;
+  height: 50px;
+  background-color: #ffffff;
+  border: none;
+  border-radius: 20px;
+  padding: 0 18px;
+  font-family: "Barlow", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #3d3029;
+  outline: 2px solid transparent;
+  transition: outline-color 0.18s ease;
+}
+
+.contact-input-single::placeholder,
+.contact-input-textarea::placeholder {
+  color: #8c8682;
+}
+
+.contact-input-single:focus,
+.contact-input-textarea:focus {
+  outline-color: #b5532f;
+}
+
+/* Kartu input pesan: 450 x 150, radius 20px */
+.contact-input-textarea {
+  width: 100%;
+  max-width: 450px;
+  height: 150px;
+  background-color: #ffffff;
+  border: none;
+  border-radius: 20px;
+  padding: 14px 18px;
+  font-family: "Barlow", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: #3d3029;
+  resize: none;
+  outline: 2px solid transparent;
+  transition: outline-color 0.18s ease;
+}
+
+/* Tombol Kirim pesan: 412 x 57, radius 10px, warna #B5532F, teks putih SemiBold ukuran 20px */
+.btn-contact-submit {
+  width: 100%;
+  max-width: 412px;
+  height: 57px;
+  margin: 8px auto 0;
+  background-color: #b5532f;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-family: "Barlow", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.btn-contact-submit:hover {
+  background-color: #9b4425;
+  transform: translateY(-1px);
+}
+
+.contact-form-status {
+  min-height: 18px;
+  margin-top: 4px;
+  text-align: center;
+  font-family: "Barlow", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #3d3029;
+}
+
+/* ================= RESPONSIVE KONTAK ================= */
+@media (max-width: 1120px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 36px;
+  }
+
+  .contact-left,
+  .contact-info-card,
+  .contact-hours-card {
+    max-width: 560px;
+  }
+
+  .contact-form-panel {
+    max-width: 560px;
+    min-height: auto;
+  }
+
+  .contact-input-single,
+  .contact-input-textarea,
+  .btn-contact-submit {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 820px) {
+  .contact-section {
+    padding: 52px 6% 72px; /* Selaras dengan padding 6% section sebelumnya */
+  }
+
+  .contact-header {
+    margin-bottom: 30px;
+  }
+
+  .contact-title {
+    font-size: clamp(1.85rem, 6.5vw, 40px);
+  }
+
+  .contact-subtitle {
+    font-size: clamp(1.4rem, 5.4vw, 32px);
+  }
+
+  .contact-info-card {
+    padding: 14px 16px;
+    gap: 12px;
+  }
+
+  .contact-card-value,
+  .contact-hours-value {
+    font-size: 19px;
+  }
+
+  .contact-action-btn {
+    min-width: 92px;
+    height: 38px;
+    font-size: 16px;
+  }
+
+  .contact-form-panel {
+    padding: 22px 18px;
+    border-radius: 18px;
+  }
+
+  .contact-field-label {
+    font-size: 18px;
+  }
+
+  .btn-contact-submit {
+    height: 52px;
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-section {
+    padding: 44px 6% 60px;
+  }
+
+  .contact-info-card {
+    flex-wrap: wrap;
+    min-height: auto;
+  }
+
+  .contact-card-value,
+  .contact-hours-value {
+    font-size: 17.5px;
+  }
+
+  .contact-action-btn {
+    width: 100%;
+    height: 40px;
+  }
+
+  .contact-hours-card {
+    min-height: auto;
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .contact-form-panel {
+    padding: 18px 14px;
+    border-radius: 16px;
+  }
+
+  .contact-input-single {
+    height: 46px;
+    border-radius: 16px;
+  }
+
+  .contact-input-textarea {
+    height: 132px;
+    border-radius: 16px;
+  }
+}
+/* ================= GALERI SECTION ================= */
+.gallery-section {
+  background-color: #f5efe6;
+  padding: 80px 5% 92px;
+}
+
+.gallery-container {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.gallery-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+/* Judul Section: #B5532F, 40px SemiBold, Barlow */
+.gallery-title {
+  font-family: "Barlow", sans-serif;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #b5532f;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+/* Subjudul Section: #3D3029, 32px Regular, Barlow */
+.gallery-subtitle {
+  font-family: "Barlow", sans-serif;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #3d3029;
+}
+
+.gallery-carousel {
+  position: relative;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Foto Galeri: ukuran 736 x 378, radius 10px */
+.gallery-frame {
+  width: 100%;
+  max-width: 736px;
+  height: 378px;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #e3d3be;
+  box-shadow: 0 10px 24px rgba(61, 48, 41, 0.14);
+}
+
+.gallery-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.42s cubic-bezier(0.25, 0.8, 0.25, 1);
+  will-change: transform;
+}
+
+.gallery-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+.gallery-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Tombol Geser Kiri & Kanan */
+.gallery-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid #1e1815;
+  background-color: rgba(245, 239, 230, 0.72);
+  color: #1e1815;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    opacity 0.2s ease,
+    transform 0.15s ease;
+}
+
+.gallery-prev {
+  left: 14px;
+}
+
+.gallery-next {
+  right: 14px;
+}
+
+.gallery-nav-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.gallery-nav-btn:hover:not(:disabled) {
+  background-color: #3d3029;
+  border-color: #3d3029;
+  color: #ffffff;
+  transform: translateY(-50%) scale(1.06);
+}
+
+.gallery-nav-btn:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+
+/* Titik Indikator Slide di Bawah Foto */
+.gallery-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.gallery-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background-color: #d6d6d6;
+  cursor: pointer;
+  transition:
+    background-color 0.22s ease,
+    transform 0.2s ease;
+}
+
+.gallery-dot.active {
+  background-color: #b5532f;
+  transform: scale(1.08);
+}
+
+/* ================= RESPONSIVE GALERI ================= */
+@media (max-width: 820px) {
+  .gallery-section {
+    padding: 52px 6% 72px; /* Selaras dengan padding 6% section sebelumnya */
+  }
+
+  .gallery-header {
+    margin-bottom: 28px;
+  }
+
+  .gallery-title {
+    font-size: clamp(1.85rem, 6.5vw, 40px);
+  }
+
+  .gallery-subtitle {
+    font-size: clamp(1.35rem, 5.2vw, 32px);
+    line-height: 1.3;
+  }
+
+  .gallery-frame {
+    max-width: 100%;
+    height: 245px;
+    border-radius: 10px;
+  }
+
+  .gallery-nav-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .gallery-prev {
+    left: 10px;
+  }
+
+  .gallery-next {
+    right: 10px;
+  }
+
+  .gallery-dots {
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .gallery-dot {
+    width: 11px;
+    height: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .gallery-section {
+    padding: 44px 6% 60px;
+  }
+
+  .gallery-frame {
+    height: 205px;
+  }
+
+  .gallery-nav-btn {
+    width: 28px;
+    height: 28px;
+  }
+
+  .gallery-nav-btn svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+/* ================= SOSIAL MEDIA SECTION ================= */
+.social-banner-section {
+  width: 100%;
+  min-height: 265px;
+  background-color: #3d3029;
+  padding: 26px 5% 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.social-banner-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Judul Section: 40px Bold, Barlow (kontras terang #E3D3BE di atas bg #3D3029) */
+.social-banner-title {
+  font-family: "Barlow", sans-serif;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #e3d3be;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.social-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 32px;
+}
+
+.social-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  text-decoration: none;
+  min-width: 106px;
+  transition: transform 0.2s ease;
+}
+
+.social-item:hover {
+  transform: translateY(-4px);
+}
+
+/* Bulatan Logo Sosmed: 95 x 91 */
+.social-circle {
+  width: 95px;
+  height: 91px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+  transition: box-shadow 0.2s ease;
+}
+
+.social-circle.is-dark {
+  background-color: #0b0b0b;
+  border: 2px solid #ffffff;
+}
+
+.social-item:hover .social-circle {
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.32);
+}
+
+.social-circle svg {
+  width: 82%;
+  height: 82%;
+  display: block;
+}
+
+/* Nama Sosmed: warna #E3D3BE, ukuran 20px */
+.social-name {
+  font-family: "Barlow", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #e3d3be;
+  margin-bottom: 2px;
+}
+
+/* Nama Akun: warna #E3D3BE, ukuran 12px */
+.social-handle {
+  font-family: "Barlow", sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #e3d3be;
+  opacity: 0.92;
+}
+
+/* ================= RESPONSIVE SOSIAL MEDIA ================= */
+@media (max-width: 820px) {
+  .social-banner-section {
+    min-height: auto;
+    padding: 36px 6% 42px; /* Selaras dengan padding 6% section sebelumnya */
+  }
+
+  .social-banner-title {
+    font-size: clamp(1.75rem, 6vw, 40px);
+    margin-bottom: 22px;
+  }
+
+  .social-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 140px));
+    gap: 22px 24px;
+    justify-content: center;
+  }
+
+  .social-circle {
+    width: 82px;
+    height: 78px;
+  }
+
+  .social-name {
+    font-size: 18px;
+  }
+
+  .social-handle {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .social-banner-section {
+    padding: 32px 6% 38px;
+  }
+
+  .social-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 14px;
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .social-circle {
+    width: 74px;
+    height: 71px;
+  }
+
+  .social-name {
+    font-size: 17px;
+  }
+}
+/* ================= FAQ SECTION ================= */
+.faq-section {
+  background-color: #f5efe6;
+  padding: 80px 5% 92px;
+}
+
+.faq-container {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.faq-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+/* Judul FAQ: #B5532F, Bold, ukuran 40px, Barlow */
+.faq-title {
+  font-family: "Barlow", sans-serif;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #b5532f;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+/* Teks Bagian Bawah Judul: #3D3029, ukuran 36px */
+.faq-lead {
+  font-family: "Barlow", sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #3d3029;
+  margin-bottom: 4px;
+}
+
+/* Subjudul: #3D3029, ukuran 20px */
+.faq-subtitle {
+  font-family: "Barlow", sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: #3d3029;
+}
+
+.faq-list {
+  width: 100%;
+  max-width: 944px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Kartu FAQ: warna #3D3029, ukuran 944 x 57, radius 10px */
+.faq-item {
+  width: 100%;
+  max-width: 944px;
+  min-height: 57px;
+  background-color: #3d3029;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(61, 48, 41, 0.1);
+}
+
+/* Kartu ke-2 secara khusus berukuran 944 x 123 */
+.faq-item.is-expanded-default {
+  min-height: 57px;
+  justify-content: flex-start;
+}
+
+.faq-trigger {
+  width: 100%;
+  min-height: 57px;
+  background: transparent;
+  border: none;
+  padding: 10px 24px 10px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Tulisan dalam kartu: warna #E3D3BE, ukuran 28px */
+.faq-question {
+  font-family: "Barlow", sans-serif;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: #e3d3be;
+}
+
+/* Tanda + dan - di ujung kanan kartu */
+.faq-sign {
+  flex-shrink: 0;
+  font-family: "Barlow", sans-serif;
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1;
+  color: #ffffff;
+  width: 24px;
+  text-align: center;
+}
+
+.faq-answer-panel {
+  display: none;
+  padding: 0 54px 14px 22px;
+}
+
+.faq-item.is-open .faq-answer-panel {
+  display: block;
+}
+
+.faq-answer-text {
+  font-family: "Barlow", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: #d6c5ae;
+}
+
+/* Kartu Hitam: ukuran 944 x 85, radius 10px */
+.faq-cta-card {
+  width: 100%;
+  max-width: 944px;
+  min-height: 85px;
+  margin-top: 12px;
+  background-color: #050505;
+  border-radius: 10px;
+  padding: 14px 24px 14px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+}
+
+/* Teks dalam kartu hitam: #E3D3BE Medium, ukuran 30px */
+.faq-cta-text {
+  font-family: "Barlow", sans-serif;
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #e3d3be;
+}
+
+/* Tombol Chat admin: ukuran 186 x 51, radius 10px, warna #B5532F, teks putih 20px Bold */
+.btn-faq-chat {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 186px;
+  height: 51px;
+  background-color: #b5532f;
+  color: #ffffff;
+  border-radius: 10px;
+  font-family: "Barlow", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.btn-faq-chat:hover {
+  background-color: #9b4425;
+  transform: translateY(-1px);
+}
+
+/* ================= RESPONSIVE FAQ ================= */
+@media (max-width: 820px) {
+  .faq-section {
+    padding: 52px 6% 72px; /* Selaras dengan padding 6% section sebelumnya */
+  }
+
+  .faq-header {
+    margin-bottom: 28px;
+  }
+
+  .faq-title {
+    font-size: clamp(1.85rem, 6.5vw, 40px);
+  }
+
+  .faq-lead {
+    font-size: clamp(1.45rem, 5.8vw, 36px);
+  }
+
+  .faq-subtitle {
+    font-size: clamp(1rem, 4vw, 20px);
+  }
+
+  .faq-item,
+  .faq-item.is-expanded-default {
+    min-height: auto;
+  }
+
+  .faq-trigger {
+    min-height: 54px;
+    padding: 12px 16px;
+    gap: 12px;
+  }
+
+  .faq-question {
+    font-size: 20px;
+    line-height: 1.25;
+  }
+
+  .faq-sign {
+    font-size: 22px;
+    color: #e3d3be;
+  }
+
+  .faq-answer-panel {
+    padding: 0 18px 14px 16px;
+  }
+
+  .faq-answer-text {
+    font-size: 15px;
+  }
+
+  .faq-cta-card {
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: auto;
+    padding: 18px 16px;
+    gap: 14px;
+  }
+
+  .faq-cta-text {
+    font-size: 22px;
+  }
+
+  .btn-faq-chat {
+    width: 100%;
+    height: 46px;
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .faq-section {
+    padding: 44px 6% 60px;
+  }
+
+  .faq-question {
+    font-size: 18px;
+  }
+
+  .faq-cta-text {
+    font-size: 20px;
+  }
+
+  .btn-faq-chat {
+    font-size: 17px;
+  }
+}
+/* ================= ATRIBUSI ASET SECTION ================= */
+.attribution-section {
+  background-color: #f5efe6;
+  padding: 80px 5% 92px;
+}
+
+.attribution-container {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.attribution-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+/* Judul Section: #B5532F, 40px Bold, Barlow */
+.attribution-title {
+  font-family: "Barlow", sans-serif;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #b5532f;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+/* Subjudul Section: #B5532F, 20px Regular, Barlow */
+.attribution-subtitle {
+  font-family: "Barlow", sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: #b5532f;
+}
+
+/* Wadah Atribusi: #D9D9D9, ukuran 1224 x 491, radius 20px (sisi atas melengkung 20px seperti desain) */
+.attribution-table-wrap {
+  width: 100%;
+  max-width: 1224px;
+  min-height: 491px;
+  margin: 0 auto;
+  background-color: #d9d9d9;
+  border-radius: 20px 20px 0 0;
+  border-top: 4px solid #000000;
+  border-left: 4px solid #000000;
+  border-right: 4px solid #000000;
+  border-bottom: 1px solid #000000;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(61, 48, 41, 0.08);
+}
+
+.attribution-table {
+  width: 100%;
+  min-height: 486px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+/* Proporsi 4 kolom sesuai desain (ASET, JENIS, LISENSI, SUMBER) */
+.attribution-table th:nth-child(1),
+.attribution-table td:nth-child(1) {
+  width: 21.5%;
+}
+
+.attribution-table th:nth-child(2),
+.attribution-table td:nth-child(2) {
+  width: 18.5%;
+}
+
+.attribution-table th:nth-child(3),
+.attribution-table td:nth-child(3) {
+  width: 23%;
+}
+
+.attribution-table th:nth-child(4),
+.attribution-table td:nth-child(4) {
+  width: 37%;
+}
+
+/* Judul masing-masing kolom: warna #B5532F, ukuran 32px SemiBold */
+.attribution-table thead th {
+  height: 92px;
+  padding: 16px 20px;
+  font-family: "Barlow", sans-serif;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #b5532f;
+  text-transform: uppercase;
+  text-align: center;
+  border-bottom: 4px solid #000000;
+  box-shadow: inset 0 -1px 0 #5a5552;
+}
+
+/* Garis pembatas lurus ke atas tebal ukuran 7px warna hitam antar kolom */
+.attribution-table th + th,
+.attribution-table td + td {
+  border-left: 7px solid #000000;
+}
+
+/* Garis lurus ke samping tebal weight 1px antar baris */
+.attribution-table tbody tr + tr td {
+  border-top: 1px solid #000000;
+}
+
+/* Teks di bawah judul: warna #3D3029, ukuran 24px semua */
+.attribution-table tbody td {
+  height: 98px;
+  padding: 18px 24px;
+  font-family: "Barlow", sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #3d3029;
+  vertical-align: middle;
+}
+
+.attribution-table tbody td:nth-child(1) {
+  text-align: left;
+  padding-left: 22px;
+}
+
+.attribution-table tbody td:nth-child(2),
+.attribution-table tbody td:nth-child(3) {
+  text-align: center;
+}
+
+.attribution-table tbody td:nth-child(4) {
+  text-align: left;
+  padding-left: 88px;
+}
+
+/* ================= RESPONSIVE ATRIBUSI ASET ================= */
+@media (max-width: 1120px) {
+  .attribution-table thead th {
+    font-size: 26px;
+    height: 78px;
+  }
+
+  .attribution-table tbody td {
+    font-size: 20px;
+    height: 84px;
+    padding: 14px 16px;
+  }
+
+  .attribution-table tbody td:nth-child(4) {
+    padding-left: 28px;
+  }
+}
+
+@media (max-width: 820px) {
+  .attribution-section {
+    padding: 52px 6% 72px; /* Selaras dengan padding 6% section sebelumnya */
+  }
+
+  .attribution-header {
+    margin-bottom: 28px;
+  }
+
+  .attribution-title {
+    font-size: clamp(1.85rem, 6.5vw, 40px);
+  }
+
+  .attribution-subtitle {
+    font-size: clamp(1rem, 4vw, 20px);
+  }
+
+  /* Pada layar kecil (<= 820px), ubah baris tabel menjadi kartu bertumpuk agar tidak terpotong */
+  .attribution-table-wrap {
+    min-height: auto;
+    border-radius: 16px;
+    border: 3px solid #000000;
+  }
+
+  .attribution-table,
+  .attribution-table tbody,
+  .attribution-table tr,
+  .attribution-table td {
+    display: block;
+    width: 100% !important;
+    min-height: auto;
+    height: auto;
+  }
+
+  .attribution-table thead {
+    display: none;
+  }
+
+  .attribution-table tbody tr {
+    padding: 14px 16px;
+  }
+
+  .attribution-table tbody tr + tr {
+    border-top: 4px solid #000000;
+  }
+
+  .attribution-table th + th,
+  .attribution-table td + td {
+    border-left: none;
+  }
+
+  .attribution-table tbody tr + tr td {
+    border-top: none;
+  }
+
+  .attribution-table tbody td {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 7px 0 !important;
+    font-size: 17px;
+    text-align: right !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.25);
+  }
+
+  .attribution-table tbody td:last-child {
+    border-bottom: none;
+  }
+
+  .attribution-table tbody td::before {
+    content: attr(data-label);
+    font-family: "Barlow", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: #b5532f;
+    text-transform: uppercase;
+    text-align: left;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .attribution-section {
+    padding: 44px 6% 60px;
+  }
+
+  .attribution-table tbody tr {
+    padding: 12px 14px;
+  }
+
+  .attribution-table tbody td {
+    font-size: 16px;
+  }
+
+  .attribution-table tbody td::before {
+    font-size: 14px;
+  }
+}
+/* ================= FOOTER SECTION ================= */
+.site-footer {
+  width: 100%;
+  min-height: 480px;
+  background-color: #3d3029;
+  color: #e3d3be;
+  font-family: "Barlow", sans-serif;
+  padding: 36px 5% 28px;
+  display: flex;
+  align-items: stretch;
+}
+
+.footer-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr 1fr;
+  gap: 48px;
+  padding: 0 24px;
+}
+
+/* Kolom Brand & Kontak */
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  margin-bottom: 14px;
+}
+
+.footer-logo {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: #f5efe6;
+  flex-shrink: 0;
+}
+
+.footer-brand-name {
+  font-family: "Barlow", sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.footer-desc {
+  font-family: "Barlow", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #e3d3be;
+  margin-bottom: 34px;
+  padding-left: 72px;
+}
+
+.footer-contact-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 60px;
+  margin-bottom: 18px;
+}
+
+/* Heading Kolom ("Hubungi kami", "Menu", "Bantuan") */
+.footer-col-heading {
+  font-family: "Barlow", sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #e3d3be;
+  margin-bottom: 6px;
+}
+
+.footer-contact-link {
+  font-family: "Barlow", sans-serif;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #ffffff;
+  text-decoration: none;
+  width: fit-content;
+  word-break: break-word;
+  transition: color 0.2s ease;
+}
+
+.footer-contact-link:hover {
+  color: #e3d3be;
+}
+
+/* 4 Ikon Sosial Media Bulat */
+.footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-left: 84px;
+}
+
+.footer-social-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.footer-social-btn.is-dark {
+  background-color: #0b0b0b;
+  border: 1.5px solid #ffffff;
+}
+
+.footer-social-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28);
+}
+
+.footer-social-btn svg {
+  width: 82%;
+  height: 82%;
+  display: block;
+}
+
+/* Kolom Menu & Bantuan */
+.footer-nav-col {
+  padding-top: 8px;
+}
+
+.footer-nav-col .footer-col-heading {
+  margin-bottom: 18px;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-links a {
+  font-family: "Barlow", sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #e3d3be;
+  text-decoration: none;
+  transition:
+    color 0.2s ease,
+    transform 0.15s ease;
+  display: inline-block;
+}
+
+.footer-links a:hover {
+  color: #ffffff;
+  transform: translateX(3px);
+}
+
+/* Garis Pemisah Horizontal */
+.footer-divider {
+  border: 0;
+  height: 1px;
+  background-color: #e3d3be;
+  opacity: 0.75;
+  margin: 26px 0 18px;
+}
+
+/* Baris Bawah */
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 0 24px;
+}
+
+.footer-copyright {
+  font-family: "Barlow", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #e3d3be;
+  padding-left: 60px;
+}
+
+.footer-legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: "Barlow", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #e3d3be;
+}
+
+.footer-legal-links a {
+  color: #e3d3be;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-legal-links a:hover {
+  color: #ffffff;
+}
+
+/* ================= RESPONSIVE FOOTER ================= */
+@media (max-width: 1024px) {
+  .site-footer {
+    min-height: auto;
+    padding: 40px 5% 28px;
+  }
+
+  .footer-top {
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 32px;
+    padding: 0;
+  }
+
+  .footer-desc,
+  .footer-contact-group,
+  .footer-socials,
+  .footer-copyright {
+    padding-left: 0;
+  }
+
+  .footer-bottom {
+    padding: 0;
+  }
+}
+
+@media (max-width: 820px) {
+  .site-footer {
+    padding: 44px 6% 32px; /* Selaras dengan padding 6% section sebelumnya */
+  }
+
+  .footer-top {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 24px;
+  }
+
+  .footer-brand-col {
+    grid-column: 1 / -1;
+  }
+
+  .footer-brand-name {
+    font-size: 24px;
+  }
+
+  .footer-desc {
+    margin-bottom: 24px;
+  }
+
+  .footer-desc br {
+    display: none;
+  }
+
+  .footer-contact-link {
+    font-size: 17px;
+  }
+
+  .footer-nav-col {
+    padding-top: 0;
+  }
+
+  .footer-links a {
+    font-size: 16.5px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .footer-copyright,
+  .footer-legal-links {
+    font-size: 14.5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-footer {
+    padding: 38px 6% 28px;
+  }
+
+  .footer-top {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .footer-logo {
+    width: 50px;
+    height: 50px;
+  }
+
+  .footer-brand-name {
+    font-size: 22px;
+  }
+
+  .footer-social-btn {
+    width: 40px;
+    height: 40px;
+  }
+}

@@ -1,0 +1,2821 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Batu Mbay Jaya - Produksi Lokal Mbay, Nagekeo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style/CSS/style.css" />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <header class="navbar">
+      <a href="#beranda" class="brand">
+        <img src="image/logo.png" alt="Logo Batu Mbay Jaya" />
+        <span>BATU MBAY JAYA</span>
+      </a>
+
+      <nav class="nav-wrapper" id="navWrapper">
+        <ul class="nav-menu">
+          <li><a href="#beranda" class="active">Beranda</a></li>
+          <li><a href="#tentang">Tentang Kami</a></li>
+          <li><a href="#produk">Produk</a></li>
+          <li><a href="#portofolio">Proyek</a></li>
+          <li><a href="#cara-pesan">Cara Pesan</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-right">
+        <a href="#lokasi" class="nav-location" title="Lihat Lokasi">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path
+              d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"
+              fill="#EA4335"
+            />
+            <circle cx="12" cy="9" r="2.5" fill="#FFFFFF" />
+          </svg>
+          <span>Lokasi</span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Buka Menu"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <section class="hero" id="beranda">
+      <!-- Slider Foto Interaktif di sisi kanan -->
+      <div
+        class="hero-slider"
+        id="heroSlider"
+        aria-label="Galeri foto produksi Batu Mbay Jaya"
+      >
+        <div class="hero-slides" id="heroSlides">
+          <div class="hero-slide is-active">
+            <img
+              src="image/batu bata.jpg"
+              alt="Pekerja dan tumpukan batu bata merah Batu Mbay Jaya"
+              class="hero-bg-photo"
+            />
+          </div>
+          <div class="hero-slide">
+            <img
+              src="image/hero2.jpg"
+              alt="Proses pencetakan dan pengeringan batu bata di Mbay"
+              class="hero-bg-photo"
+            />
+          </div>
+          <div class="hero-slide">
+            <img
+              src="image/hero3.jpg"
+              alt="Stok batu bata siap kirim untuk proyek di Nagekeo"
+              class="hero-bg-photo"
+            />
+          </div>
+        </div>
+
+        <!-- Kontrol geser foto & indikator di kanan bawah -->
+        <div class="hero-controls">
+          <button
+            type="button"
+            class="hero-nav-btn"
+            id="prevHeroSlide"
+            aria-label="Foto sebelumnya"
+          >
+            &#8592;
+          </button>
+          <div
+            class="hero-dots"
+            id="heroDots"
+            role="tablist"
+            aria-label="Pilih foto"
+          >
+            <button
+              type="button"
+              class="hero-dot is-active"
+              data-index="0"
+              aria-label="Foto 1"
+            ></button>
+            <button
+              type="button"
+              class="hero-dot"
+              data-index="1"
+              aria-label="Foto 2"
+            ></button>
+            <button
+              type="button"
+              class="hero-dot"
+              data-index="2"
+              aria-label="Foto 3"
+            ></button>
+          </div>
+          <button
+            type="button"
+            class="hero-nav-btn"
+            id="nextHeroSlide"
+            aria-label="Foto berikutnya"
+          >
+            &#8594;
+          </button>
+        </div>
+      </div>
+
+      <!-- Lengkungan Terakota -->
+      <div class="hero-ellipse" aria-hidden="true"></div>
+
+      <!-- Konten Utama Hero -->
+      <div class="hero-content">
+        <p class="hero-subtitle">Produksi Lokal Mbay, Nagekeo.</p>
+        <h1 class="hero-title">BATU BATA KOKOH UNTUK RUMAH DAN PROYEK ANDA</h1>
+        <p class="hero-desc">
+          Setiap batu bata dicetak langsung di Mbay menggunakan bahan pilihan
+          dengan ukuran presisi dan daya tahan tinggi. Siap melayani kebutuhan
+          pembangunan rumah pribadi hingga proyek skala besar di wilayah Nagekeo
+          dan sekitarnya.
+        </p>
+        <div class="hero-actions">
+          <a href="#cara-pesan" class="btn btn-wa">Pesan via WhatsApp</a>
+          <a href="#produk" class="btn btn-catalog">Lihat Katalog</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAGLINE SECTION -->
+    <section class="tagline-overlap">
+      <h2 class="tagline-text">
+        DICETAK DENGAN TANGAN<br />
+        DIBANGUN DENGAN KEPERCAYAAN
+      </h2>
+    </section>
+
+    <!-- TENTANG KAMI SECTION -->
+    <section id="tentang" class="about-section">
+      <div class="section-header">
+        <h2 class="section-title">TENTANG KAMI</h2>
+        <p class="section-subtitle">
+          Membangun kualitas, menyediakan yang terbaik
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-image-wrap">
+          <img
+            src="image/tentang.png"
+            alt="Produksi Batu Bata Batu Mbay Jaya"
+          />
+        </div>
+
+        <div class="about-content">
+          <h3 class="about-heading">Mengenal Batu Mbay Jaya</h3>
+          <p class="about-paragraph">
+            Batu Mbay Jaya adalah usaha produksi batu bata lokal yang beroperasi
+            di Mbay, Kabupaten Nagekeo, untuk memenuhi kebutuhan material
+            pembangunan rumah maupun proyek konstruksi. Kami hadir dengan
+            komitmen menghadirkan batu bata yang kuat, rapi, dan konsisten agar
+            setiap bangunan yang berdiri memiliki fondasi dinding yang kokoh dan
+            tahan lama.
+          </p>
+          <p class="about-paragraph">
+            Setiap proses produksi kami jalankan dengan ketelitian dan tanggung
+            jawab—mulai dari pemilihan bahan baku, pencetakan dengan ukuran yang
+            seragam, hingga pengeringan dan pembakaran yang terjaga mutunya.
+            Dengan mengutamakan kualitas nyata di lapangan, pelayanan yang
+            jujur, serta ketersediaan stok yang siap mendukung jadwal kerja,
+            kami berupaya menjadi mitra material yang dapat diandalkan bagi
+            masyarakat dan pelaku proyek di Nagekeo dan sekitarnya.
+          </p>
+
+          <a href="#produk" class="btn-about">
+            <span>Pelajari lebih lanjut</span>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="why-section" id="kenapa-kami">
+      <div class="why-container">
+        <header class="why-header">
+          <h2 class="why-title">KENAPA HARUS KAMI?</h2>
+          <p class="why-subtitle">
+            Karena kami memberi lebih dari sekedar batu bata.
+          </p>
+        </header>
+
+        <div class="why-grid">
+          <!-- Kolom Kiri: Teks Pengantar + 6 Kotak Putih -->
+          <div class="why-left">
+            <p class="why-lead">
+              Kami berkomitmen untuk menghadirkan produk batu bata berkualitas
+              tinggi<br />
+              dengan pelayanan terbaik dan pengiriman tepat waktu.
+            </p>
+
+            <div class="why-cards">
+              <!-- 1. Kualitas Terbaik (carbon:security) -->
+              <article class="why-card">
+                <div class="why-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 32 32"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M16 3L6 7v8c0 7.2 4.3 12.8 10 15 5.7-2.2 10-7.8 10-15V7l-10-4z"
+                    />
+                    <path d="M11.5 16l3 3 6-6" />
+                  </svg>
+                </div>
+                <div class="why-card-text">
+                  <h3 class="why-card-title">Kualitas Terbaik</h3>
+                  <p class="why-card-desc">
+                    Batu bata kuat, Persisi dan tahan lama.
+                  </p>
+                </div>
+              </article>
+
+              <!-- 2. Produksi Modern (settings / setting filled) -->
+              <article class="why-card">
+                <div class="why-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.48.48 0 0 0-.48.41l-.36 2.54c-.59.24-1.13.56-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87a.48.48 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.26.41.48.41h3.84c.24 0 .44-.17.48-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.61l-2.03-1.58zM12 15.5A3.5 3.5 0 1 1 15.5 12 3.5 3.5 0 0 1 12 15.5z"
+                    />
+                  </svg>
+                </div>
+                <div class="why-card-text">
+                  <h3 class="why-card-title">Produksi Modern</h3>
+                  <p class="why-card-desc">
+                    Menggunakan teknologi modern untuk hasil optimal.
+                  </p>
+                </div>
+              </article>
+
+              <!-- 3. Harga Kompititif (money alt) -->
+              <article class="why-card">
+                <div class="why-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.1"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="12" r="9" />
+                    <path
+                      d="M14.5 9.5c0-1.1-1.1-2-2.5-2s-2.5.9-2.5 2 1.1 1.8 2.5 2.2 2.5 1.1 2.5 2.3-1.1 2-2.5 2-2.5-.9-2.5-2"
+                    />
+                    <path d="M12 6v12" />
+                  </svg>
+                </div>
+                <div class="why-card-text">
+                  <h3 class="why-card-title">Harga Kompititif</h3>
+                  <p class="why-card-desc">
+                    Harga bersaing dengan kualitas terbaik.
+                  </p>
+                </div>
+              </article>
+
+              <!-- 4. Pengiriman Tepat Waktu (truck delivery) -->
+              <article class="why-card">
+                <div class="why-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M2 8h4M3 12h3M4 16h2" />
+                    <path d="M7 6h9v10H7z" />
+                    <path d="M16 9h3.5l2.5 3v4h-6V9z" />
+                    <circle cx="9.5" cy="17" r="2" />
+                    <circle cx="18.5" cy="17" r="2" />
+                    <path d="M11.5 17h5" />
+                  </svg>
+                </div>
+                <div class="why-card-text">
+                  <h3 class="why-card-title">Pengiriman Tepat Waktu</h3>
+                  <p class="why-card-desc">
+                    Kami pastikan pesanan sampai sesuai jadwal.
+                  </p>
+                </div>
+              </article>
+
+              <!-- 5. Pelayanan Profesional (handshake) -->
+              <article class="why-card">
+                <div class="why-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M8.5 13.5l2.5 2.5a1.5 1.5 0 0 0 2.1 0l4.4-4.4" />
+                    <path
+                      d="M15 7l3.5 3.5a2 2 0 0 1 0 2.8l-4.2 4.2a2 2 0 0 1-2.8 0L8 15"
+                    />
+                    <path
+                      d="M9 7H5.5A2.5 2.5 0 0 0 3 9.5v4A2.5 2.5 0 0 0 5.5 16H7"
+                    />
+                    <path
+                      d="M15 7h3.5A2.5 2.5 0 0 1 21 9.5v4a2.5 2.5 0 0 1-2.5 2.5H17"
+                    />
+                  </svg>
+                </div>
+                <div class="why-card-text">
+                  <h3 class="why-card-title">Pelayanan Profesional</h3>
+                  <p class="why-card-desc">
+                    Tim kami siap melayani dengan sepenuh hati.
+                  </p>
+                </div>
+              </article>
+
+              <!-- 6. Ramah Lingkungan (leaf) -->
+              <article class="why-card">
+                <div class="why-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.1"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M19 4C11.5 4 5.5 9.5 5 17c-.1 1.4.4 2.5 1.4 3.4.9.9 2 1.3 3.4 1.2C17.5 21 21 15 21 6.5V4h-2z"
+                    />
+                    <path d="M6 19c3.5-3.5 7.5-6.5 12-9" />
+                  </svg>
+                </div>
+                <div class="why-card-text">
+                  <h3 class="why-card-title">Ramah Lingkungan</h3>
+                  <p class="why-card-desc">
+                    Produksi yang lebih peduli terhadap lingkungan.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Foto Ukuran 485 x 443, Radius 30 -->
+          <div class="why-media">
+            <img
+              src="image/kenapa.jpg"
+              alt="Pekerja memuat tumpukan batu bata merah Batu Mbay Jaya"
+              class="why-photo"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MASALAH / PAIN POINT BANNER ================= -->
+    <section class="problem-banner" id="masalah">
+      <div class="problem-container">
+        <h2 class="problem-title">
+          BOSAN KETEMU BATA YANG<br />
+          MUDAH PECAH DAN RAPUH?
+        </h2>
+        <p class="problem-subtitle">
+          Kami paham kerepotanmu di lapangan, dan kami hadir<br />
+          dengan bata yang lebih kokoh serta rapi
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= SOLUSI SECTION ================= -->
+    <section class="solution-section" id="solusi">
+      <div class="solution-container">
+        <header class="solution-header">
+          <h2 class="solution-title">
+            APAKAH ANDA INGIN BATU BATA<br />
+            UNTUK PROYEK ANDA BERKUALITAS?
+          </h2>
+          <p class="solution-subtitle">
+            Kami hadir sebagai solusi terbaik untuk kebutuhan batu bata<br />
+            berkualitas, kuat dan terjangkau, guna mendukung proyek pembangunan
+            anda.
+          </p>
+        </header>
+
+        <div class="solution-grid">
+          <!-- Kartu 1 -->
+          <article class="solution-card">
+            <div class="solution-photo-wrap">
+              <img
+                src="image/solusi1.jpg"
+                alt="Proses pencetakan batu bata dari bahan pilihan Batu Mbay Jaya"
+                class="solution-photo"
+              />
+            </div>
+            <div class="solution-body">
+              <h3 class="solution-card-title">Bahan Pilihan Dan Padat</h3>
+              <p class="solution-card-desc">
+                Kami hadir sebagai solusi terbaik untuk kebutuhan batu bata
+                berkualitas, kuat dan terjangkau, guna mendukung proyek
+                pembangunan anda.
+              </p>
+            </div>
+          </article>
+
+          <!-- Kartu 2 -->
+          <article class="solution-card">
+            <div class="solution-photo-wrap">
+              <img
+                src="image/solusi2.jpg"
+                alt="Susunan batu bata merah dengan ukuran presisi dan seragam"
+                class="solution-photo"
+              />
+            </div>
+            <div class="solution-body">
+              <h3 class="solution-card-title">Ukuran Presisi &amp; Seragam</h3>
+              <p class="solution-card-desc">
+                Bentuk dan ukuran yang konsisten membantu tukang bekerja lebih
+                rapi serta menghemat pemakaian adukan.
+              </p>
+            </div>
+          </article>
+
+          <!-- Kartu 3 -->
+          <article class="solution-card">
+            <div class="solution-photo-wrap">
+              <img
+                src="image/solusi3.jpg"
+                alt="Stok dan pengiriman batu bata siap suplai di Mbay dan Nagekeo"
+                class="solution-photo"
+              />
+            </div>
+            <div class="solution-body">
+              <h3 class="solution-card-title">Siap Suplai &amp; Terpercaya</h3>
+              <p class="solution-card-desc">
+                Melayani kebutuhan pembangunan rumah maupun proyek di Mbay dan
+                Nagekeo dengan dukungan stok yang terjaga.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PRODUK KAMI SECTION ================= -->
+    <section class="product-section" id="produk">
+      <div class="product-container">
+        <header class="product-header">
+          <h2 class="product-title">PRODUK KAMI</h2>
+          <p class="product-subtitle">
+            Batu bata berkualitas untuk rumah dan proyek anda.
+          </p>
+        </header>
+
+        <!-- Dasar Kartu Putih Utama (1265 x 516) -->
+        <div class="product-showcase">
+          <div class="product-split">
+            <!-- Foto Sebelah Kiri (511 x 408, radius kiri atas & bawah 40px) -->
+            <div class="product-media">
+              <img
+                src="image/PRODUK.jpg"
+                alt="Batu bata merah press Batu Mbay Jaya"
+                class="product-photo"
+              />
+            </div>
+
+            <!-- Panel Detail Sebelah Kanan (#3D3029, radius kanan atas & bawah 40px) -->
+            <div class="product-info">
+              <span class="product-badge">Stok Tersedia</span>
+
+              <h3 class="product-name">Batu bata merah press</h3>
+
+              <p class="product-desc">
+                Ukuran 20 x 10 x 5 cm, cocok untuk dinding,<br />
+                pagar, dan pondasi.
+              </p>
+
+              <div class="product-price-block">
+                <span class="product-price-label">Mulai dari</span>
+                <div class="product-price-row">
+                  <strong class="product-price-amount">Rp 1.000</strong>
+                  <span class="product-price-unit">/ buah</span>
+                </div>
+              </div>
+
+              <div class="product-actions">
+                <a href="#detail-produk" class="btn-product-detail"
+                  >Lihat Detail</a
+                >
+                <a
+                  href="https://wa.me/6281234567890?text=Halo%20Batu%20Mbay%20Jaya%2C%20saya%20ingin%20pesan%20Batu%20bata%20merah%20press."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-product-wa"
+                >
+                  Pesan via WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= KATEGORI PRODUK SECTION ================= -->
+    <section class="category-section" id="kategori-produk">
+      <div class="category-container">
+        <header class="category-header">
+          <h2 class="category-title">KATEGORI PRODUK</h2>
+          <p class="category-subtitle">
+            Pilih jenis batu bata sesuai kebutuhan proyek Anda.
+          </p>
+        </header>
+
+        <!-- Wadah Putih Utama: 1265 x 516, radius 20px, drop shadow x=5 y=10 -->
+        <div class="category-showcase">
+          <div class="category-grid">
+            <!-- Kartu 1: Ukuran Kecil -->
+            <article class="category-card">
+              <div class="category-photo-wrap">
+                <img
+                  src="image/KECIL.jpg"
+                  alt="Batu bata ukuran kecil 18 x 8 x 4 cm"
+                  class="category-photo"
+                />
+              </div>
+
+              <div class="category-panel">
+                <span class="category-status">Segera</span>
+                <h3 class="category-name">Ukuran kecil</h3>
+                <p class="category-desc">
+                  18 x 8 x 4 cm<br />
+                  Untuk dinding dan finishing
+                </p>
+                <a href="#detail-ukuran-kecil" class="btn-category-detail"
+                  >Lihat Detail</a
+                >
+              </div>
+            </article>
+
+            <!-- Kartu 2: Ukuran Standar -->
+            <article class="category-card">
+              <div class="category-photo-wrap">
+                <img
+                  src="image/STANDAR.jpg"
+                  alt="Batu bata ukuran standar 20 x 10 x 5 cm"
+                  class="category-photo"
+                />
+              </div>
+
+              <div class="category-panel">
+                <span class="category-status">Tersedia</span>
+                <h3 class="category-name">Ukuran standar</h3>
+                <p class="category-desc">
+                  20 x 10 x 5 cm<br />
+                  Cocok untuk dinding dan pondasi
+                </p>
+                <a href="#detail-ukuran-standar" class="btn-category-detail"
+                  >Lihat Detail</a
+                >
+              </div>
+            </article>
+
+            <!-- Kartu 3: Ukuran Besar -->
+            <article class="category-card">
+              <div class="category-photo-wrap">
+                <img
+                  src="image/BESAR.jpg"
+                  alt="Batu bata ukuran besar 24 x 11 x 6 cm"
+                  class="category-photo"
+                />
+              </div>
+
+              <div class="category-panel">
+                <span class="category-status">Segera</span>
+                <h3 class="category-name">Ukuran besar</h3>
+                <p class="category-desc">
+                  24 x 11 x 6 cm<br />
+                  Untuk pekerjaan struktur yang lebih cepat
+                </p>
+                <a href="#detail-ukuran-besar" class="btn-category-detail"
+                  >Lihat Detail</a
+                >
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROMO SECTION ================= -->
+    <section class="promo-section" id="promo">
+      <div class="promo-container">
+        <header class="promo-header">
+          <h2 class="promo-title">BELI 1.000 BIJI, GRATIS 50 BIJI EKSTRA!</h2>
+          <p class="promo-subtitle">
+            Jaminan stok aman di proyek tanpa khawatir kekurangan akibat bata
+            pecah saat bongkar muat.
+          </p>
+        </header>
+
+        <!-- Wadah Putih Utama: 1265 x 516, radius 20px, drop shadow x=5 y=10 -->
+        <div class="promo-showcase">
+          <!-- Badge Bulat/Oval Diskon: #0057C9, 193 x 164, teks 32px Bold -->
+          <div class="promo-badge" aria-label="Promo bonus 5 persen">
+            <span>+5% BONUS</span>
+          </div>
+
+          <div class="promo-split">
+            <!-- Panel Kiri: 511 x 408, radius kiri atas & bawah 40px, foto 416 x 282 + list 20px -->
+            <div class="promo-left">
+              <div class="promo-photo-wrap">
+                <img
+                  src="image/bat.jpg"
+                  alt="Paket 1.000 batu bata merah press di area proyek"
+                  class="promo-photo"
+                />
+              </div>
+
+              <ul class="promo-meta-list">
+                <li>Min. Order: 1.000 biji (1 rit pikap)</li>
+                <li>Pengiriman: Gratis ongkir area Flores</li>
+                <li>Kualitas: Bata press padat &amp; matang</li>
+              </ul>
+            </div>
+
+            <!-- Panel Kanan: 511 x 408, radius kanan atas & bawah 40px -->
+            <div class="promo-right">
+              <h3 class="promo-product-name">Batu bata merah press</h3>
+
+              <p class="promo-product-desc">
+                Ukuran 20 x 10 x 5 cm, cocok untuk dinding,<br />
+                pagar, dan pondasi.
+              </p>
+
+              <div class="promo-price-box">
+                <span class="promo-price-caption">Harga Paket 1.000 Biji</span>
+                <strong class="promo-price-value">Rp 1.000.000</strong>
+                <span class="promo-price-note"
+                  >Total terima 1.050 biji (Hemat Rp 50.000)</span
+                >
+              </div>
+
+              <a href="#detail-promo" class="btn-promo-detail">Lihat Detail</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CARA KERJA SECTION ================= -->
+    <section class="workflow-section" id="cara-kerja">
+      <div class="workflow-container">
+        <header class="workflow-header">
+          <h2 class="workflow-title">CARA KERJA</h2>
+          <p class="workflow-subtitle">
+            Dari bahan tanah sampai jadi batu bata siap kirim.
+          </p>
+        </header>
+
+        <div class="workflow-grid">
+          <!-- Langkah 1 -->
+          <article class="workflow-card">
+            <div class="workflow-card-top">
+              <span class="workflow-step-badge" aria-hidden="true">1</span>
+              <h3 class="workflow-card-title">Campur bahan</h3>
+            </div>
+            <p class="workflow-card-desc">
+              Tanah liat dicampur dengan air hingga adonan merata dan mudah
+              dibentuk.
+            </p>
+          </article>
+
+          <!-- Langkah 2 -->
+          <article class="workflow-card">
+            <div class="workflow-card-top">
+              <span class="workflow-step-badge" aria-hidden="true">2</span>
+              <h3 class="workflow-card-title">Cetak</h3>
+            </div>
+            <p class="workflow-card-desc">
+              Adonan dicetak sesuai ukuran batu bata yang diinginkan.
+            </p>
+          </article>
+
+          <!-- Langkah 3 -->
+          <article class="workflow-card">
+            <div class="workflow-card-top">
+              <span class="workflow-step-badge" aria-hidden="true">3</span>
+              <h3 class="workflow-card-title">Tunggu kering</h3>
+            </div>
+            <p class="workflow-card-desc">
+              Batu bata dijemur atau diangin-anginkan sampai benar-benar kering.
+            </p>
+          </article>
+
+          <!-- Langkah 4 -->
+          <article class="workflow-card">
+            <div class="workflow-card-top">
+              <span class="workflow-step-badge" aria-hidden="true">4</span>
+              <h3 class="workflow-card-title">Iris Pinggiran</h3>
+            </div>
+            <p class="workflow-card-desc">
+              Sisi yang tidak rata dirapikan agar bentuk batu bata lebih
+              presisi.
+            </p>
+          </article>
+
+          <!-- Langkah 5 -->
+          <article class="workflow-card">
+            <div class="workflow-card-top">
+              <span class="workflow-step-badge" aria-hidden="true">5</span>
+              <h3 class="workflow-card-title">Susun</h3>
+            </div>
+            <p class="workflow-card-desc">
+              Batu bata disusun rapi di dalam tungku untuk proses pembakaran.
+            </p>
+          </article>
+
+          <!-- Langkah 6 -->
+          <article class="workflow-card">
+            <div class="workflow-card-top">
+              <span class="workflow-step-badge" aria-hidden="true">6</span>
+              <h3 class="workflow-card-title">Bakar hingga selesai</h3>
+            </div>
+            <p class="workflow-card-desc">
+              Pembakaran membuat batu bata kuat dan siap digunakan untuk
+              bangunan.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CARA KERJA PEMESANAN SECTION ================= -->
+    <section class="order-flow-section" id="cara-pesan">
+      <div class="order-flow-container">
+        <header class="order-flow-header">
+          <h2 class="order-flow-title">CARA KERJA PEMESANAN</h2>
+        </header>
+
+        <div class="order-flow-grid">
+          <!-- Kolom Kiri: Label, Headline 50px, dan Foto 641 x 252 -->
+          <div class="order-flow-left">
+            <span class="order-flow-kicker">PROSES PEMESANAN</span>
+            <h3 class="order-flow-headline">
+              Pesan lewat WhatsApp,<br />
+              selesai dalam lima<br />
+              langkah.
+            </h3>
+
+            <div class="order-flow-media">
+              <img
+                src="image/Memesan Batu Bata via WhatsApp.png"
+                alt="Pemesanan batu bata Batu Mbay Jaya melalui WhatsApp di HP dan laptop"
+                class="order-flow-photo"
+              />
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Alur 1 - 5 dengan Garis Vertikal Putih (7 x 417) -->
+          <div class="order-flow-right">
+            <div class="order-flow-steps">
+              <span class="order-flow-line" aria-hidden="true"></span>
+
+              <!-- Langkah 1 -->
+              <div class="order-step-item">
+                <span class="order-step-num" aria-hidden="true">1</span>
+                <div class="order-step-content">
+                  <h4 class="order-step-title">Hubungi admin via WhatsApp</h4>
+                  <p class="order-step-desc">
+                    Klik tombol pesan di website, lalu kirim pesan ke admin
+                    kami.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Langkah 2 -->
+              <div class="order-step-item">
+                <span class="order-step-num" aria-hidden="true">2</span>
+                <div class="order-step-content">
+                  <h4 class="order-step-title">Sebutkan ukuran dan jumlah</h4>
+                  <p class="order-step-desc">
+                    Beri tahu jenis batu bata, jumlah yang dibutuhkan, dan
+                    lokasi pengiriman.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Langkah 3 -->
+              <div class="order-step-item">
+                <span class="order-step-num" aria-hidden="true">3</span>
+                <div class="order-step-content">
+                  <h4 class="order-step-title">Konfirmasi harga dan ongkir</h4>
+                  <p class="order-step-desc">
+                    Admin mengirim total harga, lalu Anda menyetujui pesanan.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Langkah 4 -->
+              <div class="order-step-item">
+                <span class="order-step-num" aria-hidden="true">4</span>
+                <div class="order-step-content">
+                  <h4 class="order-step-title">Lakukan pembayaran</h4>
+                  <p class="order-step-desc">
+                    Transfer sesuai instruksi dari admin.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Langkah 5 -->
+              <div class="order-step-item">
+                <span class="order-step-num" aria-hidden="true">5</span>
+                <div class="order-step-content">
+                  <h4 class="order-step-title">Diantar ke lokasi</h4>
+                  <p class="order-step-desc">
+                    Pesanan disiapkan dan dikirim ke lokasi proyek Anda.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= KATALOG SECTION ================= -->
+    <section class="catalog-section" id="katalog">
+      <div class="catalog-container">
+        <header class="catalog-header">
+          <h2 class="catalog-title">KATALOG</h2>
+          <h3 class="catalog-lead">Pilih batu bata, langsung pesan</h3>
+          <p class="catalog-subtitle">
+            Klik Pesan via WhatsApp, admin kami langsung menerima nama produk
+            yang Anda pilih.
+          </p>
+        </header>
+
+        <!-- Wadah Tabel Katalog: 1191 x 400, bg #E3D3BE -->
+        <div class="catalog-box">
+          <!-- Header Tabel: 1190 x 76, bg #3D3029, radius atas kiri & kanan 20px -->
+          <div class="catalog-head-row" aria-hidden="true">
+            <span class="catalog-col-spacer"></span>
+            <span class="catalog-col-head">NAMA</span>
+            <span class="catalog-col-head">UKURAN</span>
+            <span class="catalog-col-head">HARGA</span>
+            <span class="catalog-col-head">STOK</span>
+            <span class="catalog-col-spacer"></span>
+          </div>
+
+          <div class="catalog-body">
+            <!-- Baris 1: Ukuran Kecil -->
+            <div class="catalog-item">
+              <div class="catalog-thumb-wrap">
+                <img
+                  src="image/KECIL.jpg"
+                  alt="Batu bata ukuran kecil 18 x 8 x 4 cm"
+                  class="catalog-thumb"
+                />
+              </div>
+              <div class="catalog-cell catalog-name" data-label="NAMA">
+                Ukuran kecil
+              </div>
+              <div class="catalog-cell catalog-size" data-label="UKURAN">
+                18 x 8 x 4 cm
+              </div>
+              <div class="catalog-cell catalog-price" data-label="HARGA">
+                Rp 800 / buah
+              </div>
+              <div class="catalog-cell catalog-stock" data-label="STOK">
+                Segera
+              </div>
+              <div class="catalog-cell catalog-action">
+                <a
+                  href="https://wa.me/6281234567890?text=Halo%20Batu%20Mbay%20Jaya%2C%20saya%20ingin%20pesan%20produk%20Ukuran%20kecil%20(18%20x%208%20x%204%20cm)."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-catalog-wa"
+                >
+                  Pesan via WhatsApp
+                </a>
+              </div>
+            </div>
+
+            <!-- Baris 2: Ukuran Standar -->
+            <div class="catalog-item">
+              <div class="catalog-thumb-wrap">
+                <img
+                  src="image/STANDAR.jpg"
+                  alt="Batu bata ukuran standar 20 x 10 x 5 cm"
+                  class="catalog-thumb"
+                />
+              </div>
+              <div class="catalog-cell catalog-name" data-label="NAMA">
+                Ukuran standar
+              </div>
+              <div class="catalog-cell catalog-size" data-label="UKURAN">
+                20 x 10 x 5 cm
+              </div>
+              <div class="catalog-cell catalog-price" data-label="HARGA">
+                Rp 1.000 / buah
+              </div>
+              <div
+                class="catalog-cell catalog-stock is-available"
+                data-label="STOK"
+              >
+                Tersedia
+              </div>
+              <div class="catalog-cell catalog-action">
+                <a
+                  href="https://wa.me/6281234567890?text=Halo%20Batu%20Mbay%20Jaya%2C%20saya%20ingin%20pesan%20produk%20Ukuran%20standar%20(20%20x%2010%20x%205%20cm)."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-catalog-wa"
+                >
+                  Pesan via WhatsApp
+                </a>
+              </div>
+            </div>
+
+            <!-- Baris 3: Ukuran Besar -->
+            <div class="catalog-item">
+              <div class="catalog-thumb-wrap">
+                <img
+                  src="image/BESAR.jpg"
+                  alt="Batu bata ukuran besar 24 x 11 x 6 cm"
+                  class="catalog-thumb"
+                />
+              </div>
+              <div class="catalog-cell catalog-name" data-label="NAMA">
+                Ukuran besar
+              </div>
+              <div class="catalog-cell catalog-size" data-label="UKURAN">
+                24 x 11 x 6 cm
+              </div>
+              <div class="catalog-cell catalog-price" data-label="HARGA">
+                Rp 1.200 / buah
+              </div>
+              <div class="catalog-cell catalog-stock" data-label="STOK">
+                Segera
+              </div>
+              <div class="catalog-cell catalog-action">
+                <a
+                  href="https://wa.me/6281234567890?text=Halo%20Batu%20Mbay%20Jaya%2C%20saya%20ingin%20pesan%20produk%20Ukuran%20besar%20(24%20x%2011%20x%206%20cm)."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-catalog-wa"
+                >
+                  Pesan via WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PASAR KAMI SECTION ================= -->
+    <section class="market-section" id="pasar-kami">
+      <div class="market-container">
+        <header class="market-header">
+          <h2 class="market-title">PASAR KAMI</h2>
+          <p class="market-subtitle">
+            Temukan dan beli batu bata kami secara langsung melalui
+            marketplace<br />
+            terpercaya yaitu Facebook
+          </p>
+        </header>
+
+        <div class="market-card-wrap">
+          <!-- Logo Facebook menonjol di pojok kiri atas -->
+          <div class="market-fb-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M13.5 21v-8.2h2.7l.4-3.2h-3.1V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.5v3.2h2.8V21h3.2z"
+              />
+            </svg>
+          </div>
+
+          <div class="market-split">
+            <!-- Panel Kiri: 433 x 400, radius kiri atas & bawah 10px -->
+            <div class="market-info">
+              <h3 class="market-heading">Official Facebook Marketplace</h3>
+              <p class="market-sub">Saluran Pemesanan Resmi</p>
+
+              <p class="market-desc">
+                Cek ketersediaan stok harian, estimasi jarak pengiriman area
+                Flores &amp; sekitarnya, hingga negosiasi ongkir langsung lewat
+                Facebook Messenger.
+              </p>
+
+              <a
+                href="https://www.facebook.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-market-fb"
+              >
+                <span>Buka Katalog di Facebook</span>
+                <span class="btn-market-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+
+            <!-- Foto Kanan: tersambung langsung, ukuran 471 x 409 -->
+            <div class="market-media">
+              <img
+                src="image/Promosi Facebook Bahan Bangunan.png"
+                alt="Katalog batu bata Batu Mbay Jaya di Facebook Marketplace pada HP dan laptop"
+                class="market-photo"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TESTIMONI SECTION ================= -->
+    <section class="testimonial-section" id="testimoni">
+      <div class="testimonial-container">
+        <header class="testimonial-header">
+          <h2 class="testimonial-title">TESTIMONI</h2>
+        </header>
+
+        <!-- Wadah Putih Utama: 1190 x 373, radius 20px, drop shadow x=5 y=10 -->
+        <div class="testimonial-showcase" id="testimonialSlider">
+          <!-- Tombol Geser Kiri (64.45 x 65.44) -->
+          <button
+            type="button"
+            class="testimonial-nav-btn testimonial-prev"
+            id="testimonialPrev"
+            aria-label="Testimoni sebelumnya"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+
+          <!-- Viewport & Track Slide -->
+          <div class="testimonial-viewport">
+            <div class="testimonial-track" id="testimonialTrack">
+              <!-- Slide 1 -->
+              <article class="testimonial-slide">
+                <div
+                  class="testimonial-stars"
+                  aria-label="Rating 5 dari 5 bintang"
+                >
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M12 2.4l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.3l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9L12 2.4z"
+                    />
+                  </svg>
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M12 2.4l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.3l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9L12 2.4z"
+                    />
+                  </svg>
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M12 2.4l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.3l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9L12 2.4z"
+                    />
+                  </svg>
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M12 2.4l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.3l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9L12 2.4z"
+                    />
+                  </svg>
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M12 2.4l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.3l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9L12 2.4z"
+                    />
+                  </svg>
+                </div>
+
+                <blockquote class="testimonial-quote">
+                  Batu benar-benar rapi dan kuat. Pemasangan dinding rumah jadi
+                  lebih cepat dari rencana kami.
+                </blockquote>
+
+                <div class="testimonial-author-pill">
+                  <img
+                    src="image/ibad.png"
+                    alt="Foto profil Ibadurrahman Hasan"
+                    class="testimonial-avatar"
+                  />
+                  <div class="testimonial-author-info">
+                    <strong class="testimonial-author-name"
+                      >Ibadurrahman Hasan</strong
+                    >
+                    <span class="testimonial-author-role"
+                      >Pemilik rumah, Mbay-Nagekeo</span
+                    >
+                  </div>
+                </div>
+              </article>
+
+              <!-- Slide 2 -->
+              <article class="testimonial-slide">
+                <div
+                  class="testimonial-stars"
+                  aria-label="Rating 5 dari 5 bintang"
+                >
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M12 2.4l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.3l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9L12 2.4z"
+                    />
+                  </svg>
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M12 2.4l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.3l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9L12 2.4z"
+                    />
+                  </svg>
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M12 2.4l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.3l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9L12 2.4z"
+                    />
+                  </svg>
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M12 2.4l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.3l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9L12 2.4z"
+                    />
+                  </svg>
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M12 2.4l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.3l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9L12 2.4z"
+                    />
+                  </svg>
+                </div>
+
+                <blockquote class="testimonial-quote">
+                  Ukuran batanya sangat presisi dan padat, jadi tukang hemat
+                  adukan semen dan minim bata pecah saat bongkar.
+                </blockquote>
+
+                <div class="testimonial-author-pill">
+                  <img
+                    src="image/orng.jpg"
+                    alt="Foto profil Yohanes Lado"
+                    class="testimonial-avatar"
+                  />
+                  <div class="testimonial-author-info">
+                    <strong class="testimonial-author-name"
+                      >Yohanes Lado</strong
+                    >
+                    <span class="testimonial-author-role"
+                      >Kontraktor Lokal, Nagekeo</span
+                    >
+                  </div>
+                </div>
+              </article>
+
+              <!-- Slide 3 -->
+              <article class="testimonial-slide">
+                <div
+                  class="testimonial-stars"
+                  aria-label="Rating 5 dari 5 bintang"
+                >
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M12 2.4l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.3l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9L12 2.4z"
+                    />
+                  </svg>
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M12 2.4l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.3l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9L12 2.4z"
+                    />
+                  </svg>
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M12 2.4l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.3l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9L12 2.4z"
+                    />
+                  </svg>
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M12 2.4l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.3l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9L12 2.4z"
+                    />
+                  </svg>
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M12 2.4l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.3l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9L12 2.4z"
+                    />
+                  </svg>
+                </div>
+
+                <blockquote class="testimonial-quote">
+                  Pengiriman tepat waktu sesuai jadwal ke lokasi proyek,
+                  adminnya juga ramah dan fast respon lewat WhatsApp.
+                </blockquote>
+
+                <div class="testimonial-author-pill">
+                  <img
+                    src="image/orng.jpg"
+                    alt="Foto profil Siti Rahmawati"
+                    class="testimonial-avatar"
+                  />
+                  <div class="testimonial-author-info">
+                    <strong class="testimonial-author-name"
+                      >Siti Rahmawati</strong
+                    >
+                    <span class="testimonial-author-role"
+                      >Pemilik Ruko, Ende</span
+                    >
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Tombol Geser Kanan (64.45 x 65.44) -->
+          <button
+            type="button"
+            class="testimonial-nav-btn testimonial-next"
+            id="testimonialNext"
+            aria-label="Testimoni berikutnya"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+
+          <!-- Titik Indikator Slide di Bawah Wadah -->
+          <div
+            class="testimonial-dots"
+            id="testimonialDots"
+            role="tablist"
+            aria-label="Pilih testimoni pelanggan"
+          >
+            <button
+              type="button"
+              class="testimonial-dot active"
+              data-index="0"
+              aria-label="Testimoni 1"
+            ></button>
+            <button
+              type="button"
+              class="testimonial-dot"
+              data-index="1"
+              aria-label="Testimoni 2"
+            ></button>
+            <button
+              type="button"
+              class="testimonial-dot"
+              data-index="2"
+              aria-label="Testimoni 3"
+            ></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ================= BLOG SECTION ================= -->
+    <section class="blog-section" id="blog">
+      <div class="blog-container">
+        <header class="blog-header">
+          <h2 class="blog-title">BLOG</h2>
+          <p class="blog-subtitle">
+            Panduan memilih ukuran, merencanakan kebutuhan,<br />
+            dan merawat bangunan.
+          </p>
+        </header>
+
+        <!-- 2 Elemen Terhubung: Foto Kiri (433 x 400, radius kiri 20px) + Panel Kanan (#3D3029, 433 x 400, radius kanan 20px) -->
+        <article class="blog-featured-card">
+          <div class="blog-media">
+            <img
+              src="image/pekerja.png"
+              alt="Pekerja menyusun batu bata merah di area proyek Batu Mbay Jaya"
+              class="blog-photo"
+            />
+          </div>
+
+          <div class="blog-panel">
+            <span class="blog-tag">Panduan</span>
+
+            <h3 class="blog-card-title">
+              Cara memilih batu bata yang<br />
+              tepat untuk dinding rumah
+            </h3>
+
+            <p class="blog-card-desc">
+              Perbedaan ukuran, kekuatan, dan jumlah yang<br />
+              perlu disiapkan sebelum membangun.
+            </p>
+
+            <p class="blog-meta">12 Nov 2026 · 5 menit baca</p>
+
+            <button
+              type="button"
+              class="btn-read-article"
+              id="openArticleBtn"
+              aria-haspopup="dialog"
+              aria-controls="articleReaderModal"
+            >
+              <span>Baca artikel</span>
+              <span class="btn-read-arrow" aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= MODAL / TAMPILAN BACA ARTIKEL ================= -->
+    <div
+      class="article-modal"
+      id="articleReaderModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="readerArticleTitle"
+      hidden
+    >
+      <div class="article-modal-backdrop" id="closeArticleBackdrop"></div>
+
+      <div class="article-modal-dialog">
+        <div class="article-reader-topbar">
+          <span class="article-reader-badge"
+            >Panduan Konstruksi · Batu Mbay Jaya</span
+          >
+          <button
+            type="button"
+            class="article-close-btn"
+            id="closeArticleBtn"
+            aria-label="Tutup artikel"
+          >
+            &times;
+          </button>
+        </div>
+
+        <article class="article-reader-body">
+          <header class="article-reader-header">
+            <h2 class="article-reader-title" id="readerArticleTitle">
+              Cara Memilih Batu Bata yang Tepat untuk Dinding Rumah
+            </h2>
+            <div class="article-reader-meta">
+              <span>12 Nov 2026</span>
+              <span>&bull;</span>
+              <span>5 menit baca</span>
+              <span>&bull;</span>
+              <span>Mbay, Nagekeo</span>
+            </div>
+          </header>
+
+          <figure class="article-inline-figure is-hero">
+            <img
+              src="assets/img/blog-bata-dinding.jpg"
+              alt="Susunan batu bata merah yang rapi dan kokoh di proyek"
+              class="article-inline-img"
+            />
+            <figcaption class="article-inline-caption">
+              Batu bata merah yang matang dan presisi membantu pekerjaan
+              pasangan dinding lebih cepat dan kokoh.
+            </figcaption>
+          </figure>
+
+          <div class="article-prose">
+            <p>
+              Memilih batu bata yang tepat merupakan langkah awal yang sangat
+              menentukan kekuatan, kenyamanan suhu ruangan, serta efisiensi
+              biaya pembangunan rumah. Di lapangan, banyak pemilik rumah dan
+              tukang menghadapi kendala seperti bata mudah retak saat diangkut,
+              ukuran antar-biji yang tidak seragam, hingga pemborosan adukan
+              spesi karena permukaan yang bergelombang.
+            </p>
+
+            <h3>1. Sesuaikan Ukuran Bata dengan Fungsi Dinding</h3>
+            <p>
+              Setiap ukuran batu bata memiliki keunggulan tersendiri sesuai
+              kebutuhan konstruksi. Ukuran standar umumnya sangat ideal untuk
+              dinding utama rumah dan penyekat ruangan karena keseimbangan
+              antara bobot, daya dukung, dan kemudahan pemasangan oleh tukang.
+              Sementara itu, ukuran yang lebih kecil dapat dimanfaatkan untuk
+              area tertentu atau detail pekerjaan, dan ukuran besar membantu
+              mempercepat progres pada bidang yang lebih luas.
+            </p>
+
+            <figure class="article-inline-figure">
+              <img
+                src="assets/img/solusi-presisi.jpg"
+                alt="Pemeriksaan kepadatan dan presisi susunan batu bata merah"
+                class="article-inline-img"
+              />
+              <figcaption class="article-inline-caption">
+                Kepadatan tanah liat dan pembakaran yang merata menghasilkan
+                ketukan nyaring serta sudut yang lebih siku.
+              </figcaption>
+            </figure>
+
+            <h3>2. Perhatikan Kematangan Pembakaran dan Kepadatan</h3>
+            <p>
+              Batu bata yang baik memiliki warna merah bata yang merata serta
+              tekstur yang padat ketika diperiksa. Bata yang kurang matang
+              cenderung rapuh dan mudah menyerap air berlebih, sedangkan
+              pembakaran yang terjaga membuat bata lebih tahan cuaca dan tidak
+              mudah hancur saat proses bongkar muat di lokasi proyek.
+            </p>
+
+            <aside class="article-callout">
+              <strong>Tips Perhitungan Lapangan:</strong> Selalu sediakan
+              cadangan sekitar 3%–5% dari total kebutuhan dinding untuk
+              mengantisipasi pemotongan sudut, bukaan kusen, maupun risiko
+              benturan selama bongkar muat.
+            </aside>
+
+            <h3>3. Hitung Kebutuhan dan Rencanakan Pengiriman</h3>
+            <p>
+              Sebelum memesan, pastikan luas bidang dinding yang akan dibangun
+              sudah diukur dengan jelas serta akses jalan menuju lokasi proyek
+              dapat dilalui armada angkut. Dengan perencanaan jumlah dan jadwal
+              pengiriman yang tepat, material dapat langsung ditata rapi di
+              dekat titik kerja sehingga alur kerja tukang tetap lancar tanpa
+              menumpuk terlalu lama di area terbuka.
+            </p>
+
+            <figure class="article-inline-figure">
+              <img
+                src="assets/img/kenapa-kami-bata.jpg"
+                alt="Proses persiapan pengiriman batu bata untuk proyek warga"
+                class="article-inline-img"
+              />
+              <figcaption class="article-inline-caption">
+                Stok yang tertata rapi memudahkan pengecekan jumlah sekaligus
+                menjaga kualitas bata sampai ke lokasi.
+              </figcaption>
+            </figure>
+          </div>
+
+          <footer class="article-reader-footer">
+            <a
+              href="https://wa.me/6281234567890?text=Halo%20Batu%20Mbay%20Jaya%2C%20saya%20ingin%20konsultasi%20kebutuhan%20batu%20bata%20untuk%20rumah."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-article-cta"
+            >
+              Konsultasi &amp; Pesan via WhatsApp
+            </a>
+            <button
+              type="button"
+              class="btn-article-back"
+              id="closeArticleFooterBtn"
+            >
+              Kembali ke Halaman
+            </button>
+          </footer>
+        </article>
+      </div>
+    </div>
+    <!-- ================= KEUNGGULAN KAMI SECTION ================= -->
+    <section class="specs-section" id="keunggulan-kami">
+      <div class="specs-container">
+        <header class="specs-header">
+          <h2 class="specs-title">KEUNGGULAN KAMI</h2>
+          <p class="specs-subtitle">
+            Ukuran, bahan, dan hasil uji batu bata yang kami produksi.
+          </p>
+        </header>
+
+        <div class="specs-grid">
+          <!-- Kolom Kiri: 7 Baris Spesifikasi (masing-masing 525 x 55, radius 20px) -->
+          <div class="specs-list">
+            <div class="spec-row">
+              <span class="spec-label">Panjang</span>
+              <span class="spec-value">20 cm</span>
+            </div>
+
+            <div class="spec-row">
+              <span class="spec-label">Lebar</span>
+              <span class="spec-value">10 cm</span>
+            </div>
+
+            <div class="spec-row">
+              <span class="spec-label">Tinggi</span>
+              <span class="spec-value">5 cm</span>
+            </div>
+
+            <div class="spec-row">
+              <span class="spec-label">Bahan baku</span>
+              <span class="spec-value">Tanah liat pilihan</span>
+            </div>
+
+            <div class="spec-row">
+              <span class="spec-label">Kuat tekan</span>
+              <span class="spec-value">Isi hasil uji</span>
+            </div>
+
+            <div class="spec-row">
+              <span class="spec-label">Daya serap air</span>
+              <span class="spec-value">Isi hasil uji</span>
+            </div>
+
+            <div class="spec-row">
+              <span class="spec-label">Warna</span>
+              <span class="spec-value">Merah alami</span>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Batu Bata Interaktif (559 x 521) + Label Panjang, Lebar, Tinggi -->
+          <div class="specs-visual-col">
+            <div
+              class="brick-stage"
+              id="brickInteractiveStage"
+              tabindex="0"
+              role="region"
+              aria-label="Visual batu bata interaktif yang bisa digerakkan dan diputar untuk melihat panjang, lebar, dan tinggi"
+            >
+              <!-- Label Dimensi di Sekitar Batu Bata (font hitam) -->
+              <span class="brick-dim-label dim-tinggi" id="labelTinggi"
+                >Tinggi</span
+              >
+              <span class="brick-dim-label dim-lebar" id="labelLebar"
+                >Lebar</span
+              >
+              <span class="brick-dim-label dim-panjang" id="labelPanjang"
+                >Panjang</span
+              >
+
+              <!-- Objek Batu Bata yang Bisa Diputar / Digerakkan -->
+              <div class="brick-rotator" id="brickRotator">
+                <img
+                  src="image/99-removebg-preview.png"
+                  alt="Batu bata merah Batu Mbay Jaya"
+                  class="brick-photo"
+                  draggable="false"
+                />
+              </div>
+            </div>
+
+            <!-- Kontrol Bantu: Putar / Balik Sisi & Reset Posisi -->
+            <div class="brick-controls">
+              <button type="button" class="brick-ctrl-btn" id="brickFlipBtn">
+                Putar / Balik Sisi
+              </button>
+              <button
+                type="button"
+                class="brick-ctrl-btn is-secondary"
+                id="brickResetBtn"
+              >
+                Reset Posisi
+              </button>
+              <span class="brick-hint"
+                >Tarik atau klik batu bata untuk memutar</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TIM KAMI SECTION ================= -->
+    <section class="team-section" id="tim-kami">
+      <div class="team-container">
+        <header class="team-header">
+          <h2 class="team-title">TIM KAMI</h2>
+          <h3 class="team-lead">Kenalan dengan tim Batu Mbay Jaya</h3>
+          <p class="team-subtitle">
+            Dari produksi sampai pengiriman, tim kami siap membantu proyek Anda.
+          </p>
+        </header>
+
+        <div class="team-grid">
+          <!-- Anggota 1 -->
+          <article class="team-card">
+            <div class="team-photo-wrap">
+              <img
+                src="image/ibad.png"
+                alt="Ibadurrahman H - Pemilik usaha Batu Mbay Jaya"
+                class="team-photo is-portrait"
+              />
+            </div>
+
+            <div class="team-panel">
+              <h4 class="team-member-name">Ibadurrahman H</h4>
+              <p class="team-member-role">Pemilik usaha</p>
+              <p class="team-member-desc">
+                Mengatur produksi dan memastikan kualitas setiap batch.
+              </p>
+            </div>
+          </article>
+
+          <!-- Anggota 2 -->
+          <article class="team-card">
+            <div class="team-photo-wrap">
+              <img
+                src="image/orng.jpg"
+                alt="Holil Ahmad - Admin penjualan Batu Mbay Jaya"
+                class="team-photo is-portrait"
+              />
+            </div>
+
+            <div class="team-panel">
+              <h4 class="team-member-name">Holil Ahmad</h4>
+              <p class="team-member-role">Admin penjualan</p>
+              <p class="team-member-desc">
+                Melayani pesanan dan konfirmasi harga lewat WhatsApp.
+              </p>
+            </div>
+          </article>
+
+          <!-- Anggota 3 -->
+          <article class="team-card">
+            <div class="team-photo-wrap">
+              <img
+                src="image/orng.jpg"
+                alt="Muhamad Rizky - Pengiriman Batu Mbay Jaya"
+                class="team-photo is-portrait"
+              />
+            </div>
+
+            <div class="team-panel">
+              <h4 class="team-member-name">Muhamad Rizky</h4>
+              <p class="team-member-role">Pengiriman</p>
+              <p class="team-member-desc">
+                Mengatur jadwal dan memastikan batu bata sampai ke lokasi
+                proyek.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PORTOFOLIO SECTION ================= -->
+    <section class="portfolio-section" id="portofolio">
+      <div class="portfolio-container">
+        <header class="portfolio-header">
+          <h2 class="portfolio-title">PORTOFOLIO</h2>
+          <h3 class="portfolio-lead">Proyek yang memakai batu bata kami</h3>
+          <p class="portfolio-subtitle">
+            Sebagian hasil dari pelanggan kami di<br />
+            berbagai wilayah.
+          </p>
+        </header>
+
+        <div class="portfolio-grid">
+          <!-- Proyek 1 -->
+          <article class="portfolio-card">
+            <div class="portfolio-photo-wrap">
+              <img
+                src="image/rumah.jpg"
+                alt="Rumah tinggal milik Bpk Haji di Nagekeo menggunakan batu bata merah press"
+                class="portfolio-photo"
+              />
+            </div>
+
+            <div class="portfolio-panel">
+              <span class="portfolio-category">Rumah Tinggal</span>
+              <h4 class="portfolio-project-name">Rumah Bpk,Haji</h4>
+              <p class="portfolio-meta">Nagekeo · 2025</p>
+              <p class="portfolio-spec">Batu bata merah press 20 x 10 x 5 cm</p>
+            </div>
+          </article>
+
+          <!-- Proyek 2 -->
+          <article class="portfolio-card">
+            <div class="portfolio-photo-wrap">
+              <img
+                src="image/pagar.jpg"
+                alt="Pagar sekolah di Nagekeo menggunakan susunan batu bata merah press"
+                class="portfolio-photo"
+              />
+            </div>
+
+            <div class="portfolio-panel">
+              <span class="portfolio-category">Pagar</span>
+              <h4 class="portfolio-project-name">Pagar sekolah</h4>
+              <p class="portfolio-meta">Nagekeo · 2026</p>
+              <p class="portfolio-spec">Batu bata merah press 20 x 10 x 5 cm</p>
+            </div>
+          </article>
+
+          <!-- Proyek 3 -->
+          <article class="portfolio-card">
+            <div class="portfolio-photo-wrap">
+              <img
+                src="image/pondasi.jpg"
+                alt="Pondasi dan dinding proyek milik Bpk Ibad di Nagekeo"
+                class="portfolio-photo"
+              />
+            </div>
+
+            <div class="portfolio-panel">
+              <span class="portfolio-category">Pondasi</span>
+              <h4 class="portfolio-project-name">Rumah Bpk,Ibad</h4>
+              <p class="portfolio-meta">Nagekeo · 2026</p>
+              <p class="portfolio-spec">Batu bata merah press 20 x 10 x 5 cm</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PARTNER KAMI SECTION ================= -->
+    <section class="partner-section" id="partner-kami">
+      <div class="partner-container">
+        <!-- Wadah Utama dengan Background Foto: 1258 x 485 -->
+        <div class="partner-banner">
+          <div class="partner-overlay" aria-hidden="true"></div>
+
+          <div class="partner-inner">
+            <!-- Ornamen Atas: Garis Kiri (185 x 9) + Ikon Handshake (63 x 40) + Garis Kanan (185 x 9) -->
+            <div class="partner-emblem" aria-hidden="true">
+              <span class="partner-line"></span>
+              <span class="partner-handshake">
+                <svg
+                  viewBox="0 0 64 40"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M8 15l10-8 11 7 11-7 16 11-8 10-7-4-9 8c-2.5 2.2-6.2 2.2-8.7 0L14 23l-6-8z"
+                  />
+                  <path d="M23 19l9 8M28 15l9 8M18 24l6 5" />
+                </svg>
+              </span>
+              <span class="partner-line"></span>
+            </div>
+
+            <header class="partner-header">
+              <h2 class="partner-title">PARTNER KAMI</h2>
+              <p class="partner-subtitle">
+                Dipercayai oleh berbagai mitra dan klien ternama
+              </p>
+            </header>
+
+            <!-- 4 Kartu Logo: masing-masing 261 x 162, radius 20px -->
+            <div class="partner-grid">
+              <div class="partner-card">
+                <img
+                  src="image/Logo Masjid Nurul Hidayah Hijau Emas.png"
+                  alt="Logo Partner Masjid Nurul Hidayah"
+                  class="partner-logo"
+                />
+              </div>
+
+              <div class="partner-card">
+                <img
+                  src="image/Logo Sarang Walet Elegan Mewah.png"
+                  alt="Logo Partner Sarang Walet"
+                  class="partner-logo"
+                />
+              </div>
+
+              <div class="partner-card">
+                <img
+                  src="image/Logo Tahu Tempe Sehat Alami.png"
+                  alt="Logo Partner Tahu Tempe"
+                  class="partner-logo"
+                />
+              </div>
+
+              <div class="partner-card">
+                <img
+                  src="image/Logo Toko Bangunan Maju Jaya.png"
+                  alt="Logo Partner Toko Bangunan Maju Jaya"
+                  class="partner-logo"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STATISTIK SECTION ================= -->
+    <section class="stats-section" id="statistik">
+      <div class="stats-container">
+        <header class="stats-header">
+          <h2 class="stats-title">STATISTIK</h2>
+          <h3 class="stats-lead">Angka dari perjalanan kami</h3>
+          <p class="stats-subtitle">
+            Pencapaian yang kami bangun bersama<br />
+            pelanggan.
+          </p>
+        </header>
+
+        <!-- 4 Kartu Metrik: masing-masing 250 x 145, radius 20px -->
+        <div class="stats-grid">
+          <article class="stat-card">
+            <strong class="stat-number">250rb+</strong>
+            <p class="stat-label">Batu bata terjual</p>
+          </article>
+
+          <article class="stat-card">
+            <strong class="stat-number">85</strong>
+            <p class="stat-label">Proyek selesai</p>
+          </article>
+
+          <article class="stat-card">
+            <strong class="stat-number">1.200+</strong>
+            <p class="stat-label">Pelanggan</p>
+          </article>
+
+          <article class="stat-card">
+            <strong class="stat-number">6</strong>
+            <p class="stat-label">Kabupaten dan kota terjangkau</p>
+          </article>
+        </div>
+
+        <!-- Wadah Grafik Putih Tahunan: 1136 x 392, radius 20px, drop shadow x=5 y=10 -->
+        <div class="chart-card" id="monthlyChartCard">
+          <div class="chart-topbar">
+            <div class="chart-heading-group">
+              <h4 class="chart-heading">Grafik Penjualan Bulanan</h4>
+              <span class="chart-year-pill" id="chartYearBadge"
+                >Tahun 2026</span
+              >
+            </div>
+
+            <!-- Kontrol Ganti Lembar Tahun (2025 & 2026) -->
+            <div
+              class="chart-year-controls"
+              role="group"
+              aria-label="Ganti tahun grafik"
+            >
+              <button
+                type="button"
+                class="chart-year-btn"
+                id="yearPrevBtn"
+                aria-label="Tahun sebelumnya (2025)"
+              >
+                &larr; 2025
+              </button>
+              <span class="chart-year-counter" id="yearCounterText"
+                >Lembar 2 / 2</span
+              >
+              <button
+                type="button"
+                class="chart-year-btn"
+                id="yearNextBtn"
+                aria-label="Tahun berikutnya (2026)"
+              >
+                2026 &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Kontrol Geser Bulan di Dalam Tahun Aktif (Januari - Desember) -->
+          <div class="chart-subbar">
+            <span class="chart-range-label" id="chartRangeLabel"
+              >Juli – Desember 2026</span
+            >
+
+            <div
+              class="chart-month-controls"
+              role="group"
+              aria-label="Geser bulan dalam tahun"
+            >
+              <button
+                type="button"
+                class="chart-nav-btn"
+                id="monthStartBtn"
+                aria-label="Ke bulan Januari"
+              >
+                Jan
+              </button>
+              <button
+                type="button"
+                class="chart-nav-btn"
+                id="monthPrevBtn"
+                aria-label="Geser ke bulan sebelumnya"
+              >
+                &larr; Bulan Sebelumnya
+              </button>
+              <button
+                type="button"
+                class="chart-nav-btn"
+                id="monthNextBtn"
+                aria-label="Geser ke bulan berikutnya"
+              >
+                Bulan Berikutnya &rarr;
+              </button>
+              <button
+                type="button"
+                class="chart-nav-btn"
+                id="monthEndBtn"
+                aria-label="Ke bulan Desember"
+              >
+                Des
+              </button>
+            </div>
+          </div>
+
+          <!-- Area Geser Grafik (Mendukung Tombol, Klik/Drag, & Swipe) -->
+          <div
+            class="chart-scroll-stage"
+            id="chartScrollStage"
+            tabindex="0"
+            aria-label="Grafik penjualan bulanan per tahun yang dapat digeser"
+          >
+            <div class="chart-inner">
+              <div class="chart-bars-row" id="chartBarsRow">
+                <!-- Dirender lewat JS untuk tahun 2025 & 2026 (Januari - Desember) -->
+              </div>
+
+              <!-- Garis Horizontal di Bawah Nama Bulan: 958 x 1, warna #3D3029 -->
+              <div class="chart-baseline" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LOWONGAN PEKERJAAN SECTION ================= -->
+    <section class="careers-section" id="lowongan">
+      <div class="careers-container">
+        <header class="careers-header">
+          <h2 class="careers-title">LOWONGAN PEKERJAAN</h2>
+          <h3 class="careers-lead">Bergabung dengan tim kami</h3>
+          <p class="careers-subtitle">
+            Kami sedang mencari orang untuk membantu produksi dan pengiriman.
+          </p>
+        </header>
+
+        <!-- Wadah Putih Utama: 1136 x 448, radius 20px, drop shadow x=5 y=10 -->
+        <div class="careers-showcase">
+          <div class="careers-list">
+            <!-- Lowongan 1 -->
+            <article class="career-card">
+              <div class="career-info">
+                <span class="career-badge">Penuh waktu</span>
+                <h4 class="career-role">Operator produksi</h4>
+                <p class="career-desc">
+                  Nagekeo &middot; Pengalaman di bidang produksi bata diutamakan
+                </p>
+              </div>
+
+              <a
+                href="https://wa.me/6281234567890?text=Halo%20Batu%20Mbay%20Jaya%2C%20saya%20ingin%20melamar%20posisi%20Operator%20produksi."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-career-wa"
+              >
+                Lamar via WhatsApp
+              </a>
+            </article>
+
+            <!-- Lowongan 2 -->
+            <article class="career-card">
+              <div class="career-info">
+                <span class="career-badge">Penuh waktu</span>
+                <h4 class="career-role">Admin penjual</h4>
+                <p class="career-desc">
+                  Nagekeo &middot; Mampu membalas chat pelanggan dengan cepat
+                </p>
+              </div>
+
+              <a
+                href="https://wa.me/6281234567890?text=Halo%20Batu%20Mbay%20Jaya%2C%20saya%20ingin%20melamar%20posisi%20Admin%20penjual."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-career-wa"
+              >
+                Lamar via WhatsApp
+              </a>
+            </article>
+
+            <!-- Lowongan 3 -->
+            <article class="career-card">
+              <div class="career-info">
+                <span class="career-badge">Penuh waktu</span>
+                <h4 class="career-role">Kurir pengiriman</h4>
+                <p class="career-desc">
+                  Nagekeo &middot; Memiliki SIM dan kendaraan sendiri
+                </p>
+              </div>
+
+              <a
+                href="https://wa.me/6281234567890?text=Halo%20Batu%20Mbay%20Jaya%2C%20saya%20ingin%20melamar%20posisi%20Kurir%20pengiriman."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-career-wa"
+              >
+                Lamar via WhatsApp
+              </a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LOKASI SECTION ================= -->
+    <section class="location-section" id="lokasi">
+      <div class="location-container">
+        <header class="location-header">
+          <h2 class="location-title">LOKASI</h2>
+          <h3 class="location-lead">Temukan kami di peta</h3>
+        </header>
+
+        <!-- Wadah Putih Utama: 1136 x 447, radius 20px, drop shadow x=5 y=10 -->
+        <div class="location-showcase">
+          <!-- Frame Peta Asli: 910 x 373, border stroke 3px -->
+          <div class="location-map-frame">
+            <iframe
+              class="location-map-iframe"
+              title="Peta Lokasi Batu Mbay Jaya - Jual Bata Merah Hobo, Danga - Nila - Marapokot, Mbay, Nagekeo"
+              src="https://maps.google.com/maps?q=Jual%20bata%20merah%20hobo%20(batu%20merah)%2C%20Danga%20-%20Nila%20-%20Marapokot%2C%20Mbay%2C%20Nagekeo&t=m&z=16&output=embed&iwloc=near"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ================= KONTAK SECTION ================= -->
+    <section class="contact-section" id="kontak">
+      <div class="contact-container">
+        <header class="contact-header">
+          <h2 class="contact-title">KONTAK</h2>
+          <p class="contact-subtitle">Hubungi kami</p>
+        </header>
+
+        <div class="contact-grid">
+          <!-- Kolom Kiri: 3 Kartu Kontak (WhatsApp, Telepon, Email) + 1 Kartu Jam Layanan -->
+          <div class="contact-left">
+            <!-- Kartu 1: WhatsApp (525 x 85, radius 10px) -->
+            <div class="contact-info-card">
+              <div class="contact-info-text">
+                <span class="contact-card-label">WhatsApp</span>
+                <strong class="contact-card-value">085-137-368-596</strong>
+              </div>
+              <a
+                href="https://wa.me/6285137368596?text=Halo%20Batu%20Mbay%20Jaya%2C%20saya%20ingin%20bertanya%20mengenai%20pemesanan%20batu%20bata."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-action-btn is-wa"
+              >
+                Chat
+              </a>
+            </div>
+
+            <!-- Kartu 2: Telepon (525 x 85, radius 10px) -->
+            <div class="contact-info-card">
+              <div class="contact-info-text">
+                <span class="contact-card-label">Telepon</span>
+                <strong class="contact-card-value">085-137-368-596</strong>
+              </div>
+              <a href="tel:+6285137368596" class="contact-action-btn is-tel">
+                Telepon
+              </a>
+            </div>
+
+            <!-- Kartu 3: Email (525 x 85, radius 10px, tombol #6B625B) -->
+            <div class="contact-info-card">
+              <div class="contact-info-text">
+                <span class="contact-card-label">Email</span>
+                <strong class="contact-card-value"
+                  >ibadurrahmanhasan@gmail.com</strong
+                >
+              </div>
+              <a
+                href="mailto:ibadurrahmanhasan@gmail.com?subject=Pertanyaan%20Pemesanan%20Batu%20Bata%20-%20Batu%20Mbay%20Jaya"
+                class="contact-action-btn is-email"
+              >
+                Kirim email
+              </a>
+            </div>
+
+            <!-- Kartu 4: Jam Layanan (525 x 126, radius 20px) -->
+            <div class="contact-hours-card">
+              <span class="contact-hours-label">Jam layanan</span>
+              <strong class="contact-hours-value"
+                >Senin sampai Sabtu, 08.00 sampai 16.00</strong
+              >
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Wadah Kontak (494 x 521, radius 20px, warna #D9D9D9) -->
+          <div class="contact-form-panel">
+            <h3 class="contact-form-heading">Kirim Pesan</h3>
+
+            <form class="contact-form" id="contactQuickForm" novalidate>
+              <div class="contact-field">
+                <label for="contactName" class="contact-field-label"
+                  >Nama</label
+                >
+                <input
+                  type="text"
+                  id="contactName"
+                  name="name"
+                  class="contact-input-single"
+                  placeholder="Nama Anda"
+                  required
+                />
+              </div>
+
+              <div class="contact-field">
+                <label for="contactPhone" class="contact-field-label"
+                  >Nomor WhatsApp</label
+                >
+                <input
+                  type="tel"
+                  id="contactPhone"
+                  name="phone"
+                  class="contact-input-single"
+                  placeholder="08xx xxx xxx"
+                  required
+                />
+              </div>
+
+              <div class="contact-field">
+                <label for="contactMessage" class="contact-field-label"
+                  >Pesan</label
+                >
+                <textarea
+                  id="contactMessage"
+                  name="message"
+                  class="contact-input-textarea"
+                  placeholder="Tulis kebutuhan batu bata anda"
+                  required
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn-contact-submit">
+                Kirim pesan
+              </button>
+
+              <p
+                class="contact-form-status"
+                id="contactFormStatus"
+                role="status"
+                aria-live="polite"
+              ></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GALERI SECTION ================= -->
+    <section class="gallery-section" id="galeri">
+      <div class="gallery-container">
+        <header class="gallery-header">
+          <h2 class="gallery-title">GALERI</h2>
+          <p class="gallery-subtitle">Dari produksi sampai pengiriman</p>
+        </header>
+
+        <div class="gallery-carousel" id="galleryCarousel">
+          <!-- Tombol Geser Kiri -->
+          <button
+            type="button"
+            class="gallery-nav-btn gallery-prev"
+            id="galleryPrevBtn"
+            aria-label="Foto galeri sebelumnya"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+
+          <!-- Bingkai Foto Utama: 736 x 378, radius 10px -->
+          <div class="gallery-frame">
+            <div class="gallery-track" id="galleryTrack">
+              <figure class="gallery-slide">
+                <img
+                  src="image/PRODUK.jpg"
+                  alt="Susunan batu bata merah hasil produksi Batu Mbay Jaya"
+                  class="gallery-photo"
+                />
+              </figure>
+
+              <figure class="gallery-slide">
+                <img
+                  src="image/solusi1.jpg"
+                  alt="Proses pencetakan tanah liat pilihan di tempat produksi"
+                  class="gallery-photo"
+                />
+              </figure>
+
+              <figure class="gallery-slide">
+                <img
+                  src="image/solusi2.jpg"
+                  alt="Proses pembakaran batu bata merah agar matang merata"
+                  class="gallery-photo"
+                />
+              </figure>
+
+              <figure class="gallery-slide">
+                <img
+                  src="image/solusi3.jpg"
+                  alt="Penataan stok batu bata merah sebelum dimuat"
+                  class="gallery-photo"
+                />
+              </figure>
+
+              <figure class="gallery-slide">
+                <img
+                  src="image/pekerja.png"
+                  alt="Pengiriman batu bata merah ke lokasi proyek pelanggan"
+                  class="gallery-photo"
+                />
+              </figure>
+            </div>
+          </div>
+
+          <!-- Tombol Geser Kanan -->
+          <button
+            type="button"
+            class="gallery-nav-btn gallery-next"
+            id="galleryNextBtn"
+            aria-label="Foto galeri berikutnya"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Titik Indikator (5 titik) -->
+        <div
+          class="gallery-dots"
+          id="galleryDots"
+          role="tablist"
+          aria-label="Pilih foto galeri"
+        >
+          <button
+            type="button"
+            class="gallery-dot active"
+            data-index="0"
+            aria-label="Foto 1"
+          ></button>
+          <button
+            type="button"
+            class="gallery-dot"
+            data-index="1"
+            aria-label="Foto 2"
+          ></button>
+          <button
+            type="button"
+            class="gallery-dot"
+            data-index="2"
+            aria-label="Foto 3"
+          ></button>
+          <button
+            type="button"
+            class="gallery-dot"
+            data-index="3"
+            aria-label="Foto 4"
+          ></button>
+          <button
+            type="button"
+            class="gallery-dot"
+            data-index="4"
+            aria-label="Foto 5"
+          ></button>
+        </div>
+      </div>
+    </section>
+    <!-- ================= SOSIAL MEDIA SECTION ================= -->
+    <section class="social-banner-section" id="sosial-media">
+      <div class="social-banner-container">
+        <h2 class="social-banner-title">Ikuti kami</h2>
+
+        <div class="social-list">
+          <!-- Instagram -->
+          <a
+            href="https://www.instagram.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-item"
+            aria-label="Instagram Batu Mbay Jaya (@batu_mbay_jaya)"
+          >
+            <div class="social-circle">
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <defs>
+                  <linearGradient
+                    id="igGrad"
+                    x1="0%"
+                    y1="100%"
+                    x2="100%"
+                    y2="0%"
+                  >
+                    <stop offset="0%" stop-color="#feda75" />
+                    <stop offset="28%" stop-color="#fa7e1e" />
+                    <stop offset="56%" stop-color="#d62976" />
+                    <stop offset="82%" stop-color="#962fbf" />
+                    <stop offset="100%" stop-color="#4f5bd5" />
+                  </linearGradient>
+                </defs>
+                <rect
+                  x="6"
+                  y="6"
+                  width="52"
+                  height="52"
+                  rx="14"
+                  fill="url(#igGrad)"
+                />
+                <rect
+                  x="16"
+                  y="16"
+                  width="32"
+                  height="32"
+                  rx="9"
+                  fill="none"
+                  stroke="#ffffff"
+                  stroke-width="3.6"
+                />
+                <circle
+                  cx="32"
+                  cy="32"
+                  r="7.5"
+                  fill="none"
+                  stroke="#ffffff"
+                  stroke-width="3.6"
+                />
+                <circle cx="41.5" cy="22.5" r="2.2" fill="#ffffff" />
+              </svg>
+            </div>
+            <strong class="social-name">Instagram</strong>
+            <span class="social-handle">@batu_mbay_jaya</span>
+          </a>
+
+          <!-- WhatsApp -->
+          <a
+            href="https://wa.me/6285137368596"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-item"
+            aria-label="WhatsApp Batu Mbay Jaya (085-137-368-596)"
+          >
+            <div class="social-circle">
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <circle cx="32" cy="32" r="26" fill="#1ebe5a" />
+                <path
+                  d="M32 14c-9.9 0-18 7.9-18 17.6 0 3.2.9 6.3 2.5 9L14 50l9.7-2.5c2.6 1.4 5.4 2.1 8.3 2.1 9.9 0 18-7.9 18-17.6S41.9 14 32 14zm0 32.1c-2.6 0-5.1-.7-7.3-2l-.5-.3-5.7 1.5 1.5-5.5-.4-.6c-1.4-2.2-2.2-4.8-2.2-7.5 0-7.9 6.5-14.3 14.6-14.3s14.6 6.4 14.6 14.3-6.5 14.4-14.6 14.4z"
+                  fill="#ffffff"
+                />
+                <path
+                  d="M39.9 35.6c-.4-.2-2.5-1.2-2.9-1.4-.4-.1-.7-.2-1 .2-.3.4-1.1 1.4-1.4 1.7-.3.3-.5.3-.9.1-.4-.2-1.8-.7-3.4-2.1-1.3-1.1-2.1-2.5-2.4-2.9-.2-.4 0-.6.2-.8.2-.2.4-.5.6-.7.2-.2.3-.4.4-.7.1-.3.1-.5 0-.7-.1-.2-1-2.3-1.3-3.2-.3-.8-.7-.7-1-.7h-.8c-.3 0-.7.1-1.1.5-.4.4-1.5 1.4-1.5 3.5s1.5 4.1 1.7 4.4c.2.3 3 4.6 7.3 6.4 1 .4 1.8.7 2.4.9 1 .3 2 .3 2.7.2.8-.1 2.5-1 2.8-2 .4-1 .4-1.8.3-2-.1-.2-.4-.3-.8-.5z"
+                  fill="#ffffff"
+                />
+              </svg>
+            </div>
+            <strong class="social-name">WhatsApp</strong>
+            <span class="social-handle">085-137-368-596</span>
+          </a>
+
+          <!-- Facebook -->
+          <a
+            href="https://www.facebook.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-item"
+            aria-label="Facebook Batu_Mbay_Jaya"
+          >
+            <div class="social-circle">
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <circle cx="32" cy="32" r="26" fill="#0866ff" />
+                <path
+                  d="M35.2 50V33.8h5.4l.8-6.3h-6.2v-4c0-1.8.5-3.1 3.1-3.1h3.3v-5.6c-.6 0-2.5-.2-4.8-.2-4.8 0-8 2.9-8 8.3v4.6h-5.4v6.3h5.4V50h6.4z"
+                  fill="#ffffff"
+                />
+              </svg>
+            </div>
+            <strong class="social-name">Facebook</strong>
+            <span class="social-handle">Batu_Mbay_Jaya</span>
+          </a>
+
+          <!-- TikTok -->
+          <a
+            href="https://www.tiktok.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-item"
+            aria-label="TikTok @Batu_Mbay_Jaya"
+          >
+            <div class="social-circle is-dark">
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <circle cx="32" cy="32" r="26" fill="#0b0b0b" />
+                <path
+                  d="M37.4 17h4.2c.3 3.1 2.2 5.4 5.2 6v4.3c-2.1 0-3.9-.6-5.3-1.6v11.1c0 5.4-4.2 9.7-9.6 9.7-5.3 0-9.6-4.3-9.6-9.7 0-5.1 4-9.3 9-9.6v4.5c-2.5.3-4.5 2.4-4.5 5.1 0 2.8 2.3 5.1 5.1 5.1s5.1-2.3 5.1-5.1V17z"
+                  fill="#25f4ee"
+                  transform="translate(-1.3, -1)"
+                />
+                <path
+                  d="M37.4 17h4.2c.3 3.1 2.2 5.4 5.2 6v4.3c-2.1 0-3.9-.6-5.3-1.6v11.1c0 5.4-4.2 9.7-9.6 9.7-5.3 0-9.6-4.3-9.6-9.7 0-5.1 4-9.3 9-9.6v4.5c-2.5.3-4.5 2.4-4.5 5.1 0 2.8 2.3 5.1 5.1 5.1s5.1-2.3 5.1-5.1V17z"
+                  fill="#fe2c55"
+                  transform="translate(1.3, 1)"
+                />
+                <path
+                  d="M37.4 17h4.2c.3 3.1 2.2 5.4 5.2 6v4.3c-2.1 0-3.9-.6-5.3-1.6v11.1c0 5.4-4.2 9.7-9.6 9.7-5.3 0-9.6-4.3-9.6-9.7 0-5.1 4-9.3 9-9.6v4.5c-2.5.3-4.5 2.4-4.5 5.1 0 2.8 2.3 5.1 5.1 5.1s5.1-2.3 5.1-5.1V17z"
+                  fill="#ffffff"
+                />
+              </svg>
+            </div>
+            <strong class="social-name">Tiktok</strong>
+            <span class="social-handle">@Batu_Mbay_Jaya</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ SECTION ================= -->
+    <section class="faq-section" id="faq">
+      <div class="faq-container">
+        <header class="faq-header">
+          <h2 class="faq-title">FAQ</h2>
+          <h3 class="faq-lead">Pertanyaan yang sering ditanyakan</h3>
+          <p class="faq-subtitle">
+            Tidak menemukan jawaban? Chat admin kami lewat WhatsApp.
+          </p>
+        </header>
+
+        <div class="faq-list" id="faqAccordionList">
+          <!-- Kartu FAQ 1 (944 x 57 saat tertutup) -->
+          <article class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span class="faq-question"
+                >Bagaimana cara memesan batu bata?</span
+              >
+              <span class="faq-sign" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer-panel">
+              <p class="faq-answer-text">
+                Anda bisa memilih paket atau jumlah kebutuhan batu bata, lalu
+                klik tombol WhatsApp untuk konfirmasi stok, harga, dan jadwal
+                pengiriman bersama admin kami.
+              </p>
+            </div>
+          </article>
+
+          <!-- Kartu FAQ 2 (Terbuka secara default, tinggi 123px) -->
+          <article class="faq-item is-expanded-default is-open">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span class="faq-question"
+                >Apakah bisa dikirim ke lokasi proyek?</span
+              >
+              <span class="faq-sign" aria-hidden="true">-</span>
+            </button>
+            <div class="faq-answer-panel">
+              <p class="faq-answer-text">
+                Bisa. Pengiriman tersedia ke lokasi proyek Anda di wilayah
+                jangkauan kami.<br />
+                Ongkir dihitung setelah lokasi dikonfirmasi admin.
+              </p>
+            </div>
+          </article>
+
+          <!-- Kartu FAQ 3 (944 x 57 saat tertutup) -->
+          <article class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span class="faq-question"
+                >Metode pembayaran apa saja yang tersedia?</span
+              >
+              <span class="faq-sign" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer-panel">
+              <p class="faq-answer-text">
+                Pembayaran dapat dilakukan melalui transfer bank maupun
+                pembayaran tunai sesuai kesepakatan saat konfirmasi pesanan
+                bersama admin.
+              </p>
+            </div>
+          </article>
+
+          <!-- Kartu FAQ 4 (944 x 57 saat tertutup) -->
+          <article class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span class="faq-question">Berapa minimal pemesanan?</span>
+              <span class="faq-sign" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer-panel">
+              <p class="faq-answer-text">
+                Minimal pemesanan menyesuaikan armada pengiriman dan jenis batu
+                bata yang dipilih. Hubungi admin untuk info kuota per rit atau
+                per satuan.
+              </p>
+            </div>
+          </article>
+
+          <!-- Kartu Hitam Penutup FAQ: 944 x 85, radius 10px -->
+          <div class="faq-cta-card">
+            <p class="faq-cta-text">Masi ada pertanyaan lain ?</p>
+            <a
+              href="https://wa.me/6285137368596?text=Halo%20Admin%20Batu%20Mbay%20Jaya%2C%20saya%20masih%20ada%20pertanyaan%20terkait%20batu%20bata."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-faq-chat"
+            >
+              Chat admin
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ATRIBUSI ASET SECTION ================= -->
+    <section class="attribution-section" id="atribusi-aset">
+      <div class="attribution-container">
+        <header class="attribution-header">
+          <h2 class="attribution-title">ATRIBUSI ASET</h2>
+          <p class="attribution-subtitle">
+            Daftar ini mencantumkan pihak yang karyanya kami gunakan di website
+            ini.
+          </p>
+        </header>
+
+        <!-- Wadah Tabel Atribusi: #D9D9D9, ukuran 1224 x 491, radius 20px -->
+        <div class="attribution-table-wrap">
+          <table
+            class="attribution-table"
+            aria-label="Tabel Atribusi Aset Website Batu Mbay Jaya"
+          >
+            <thead>
+              <tr>
+                <th scope="col">ASET</th>
+                <th scope="col">JENIS</th>
+                <th scope="col">LISENSI</th>
+                <th scope="col">SUMBER</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="ASET">Ikon antarmuka</td>
+                <td data-label="JENIS">Ikon</td>
+                <td data-label="LISENSI">MIT</td>
+                <td data-label="SUMBER">Tabler Icons</td>
+              </tr>
+              <tr>
+                <td data-label="ASET">Foto produk</td>
+                <td data-label="JENIS">Foto</td>
+                <td data-label="LISENSI">Milik sendiri</td>
+                <td data-label="SUMBER">Tim Batu Mbay Jaya</td>
+              </tr>
+              <tr>
+                <td data-label="ASET">Foto stok, jika ada</td>
+                <td data-label="JENIS">Foto</td>
+                <td data-label="LISENSI">Nama lisensi</td>
+                <td data-label="SUMBER">Nama penyedia dan tautan</td>
+              </tr>
+              <tr>
+                <td data-label="ASET">Font</td>
+                <td data-label="JENIS">Tipografi</td>
+                <td data-label="LISENSI">Nama lisensi</td>
+                <td data-label="SUMBER">Nama penyedia font</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FOOTER SECTION ================= -->
+    <footer class="site-footer" id="footer">
+      <div class="footer-container">
+        <div class="footer-top">
+          <!-- Kolom Kiri: Brand, Deskripsi, Hubungi Kami, & Ikon Sosial Media -->
+          <div class="footer-brand-col">
+            <a href="#beranda" class="footer-brand">
+              <img
+                src="image/logo.png"
+                alt="Logo Batu Mbay Jaya"
+                class="footer-logo"
+              />
+              <span class="footer-brand-name">Batu Mbay Jaya</span>
+            </a>
+
+            <p class="footer-desc">
+              Produsen batu bata untuk rumah, pagar,<br />
+              dan pondasi. Dicetak dan dibakar dengan<br />
+              teliti.
+            </p>
+
+            <div class="footer-contact-group">
+              <h3 class="footer-col-heading">Hubungi kami</h3>
+              <a href="tel:+6285137368596" class="footer-contact-link"
+                >085-137-368-596</a
+              >
+              <a
+                href="mailto:ibadurrahmanhasan009@gmail.com"
+                class="footer-contact-link"
+              >
+                ibadurrahmanhasan009@gmail.com
+              </a>
+            </div>
+
+            <div
+              class="footer-socials"
+              aria-label="Sosial media Batu Mbay Jaya"
+            >
+              <!-- WhatsApp -->
+              <a
+                href="https://wa.me/6285137368596"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-social-btn"
+                aria-label="WhatsApp Batu Mbay Jaya"
+              >
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                  <circle cx="32" cy="32" r="26" fill="#1ebe5a" />
+                  <path
+                    d="M32 14c-9.9 0-18 7.9-18 17.6 0 3.2.9 6.3 2.5 9L14 50l9.7-2.5c2.6 1.4 5.4 2.1 8.3 2.1 9.9 0 18-7.9 18-17.6S41.9 14 32 14zm0 32.1c-2.6 0-5.1-.7-7.3-2l-.5-.3-5.7 1.5 1.5-5.5-.4-.6c-1.4-2.2-2.2-4.8-2.2-7.5 0-7.9 6.5-14.3 14.6-14.3s14.6 6.4 14.6 14.3-6.5 14.4-14.6 14.4z"
+                    fill="#ffffff"
+                  />
+                  <path
+                    d="M39.9 35.6c-.4-.2-2.5-1.2-2.9-1.4-.4-.1-.7-.2-1 .2-.3.4-1.1 1.4-1.4 1.7-.3.3-.5.3-.9.1-.4-.2-1.8-.7-3.4-2.1-1.3-1.1-2.1-2.5-2.4-2.9-.2-.4 0-.6.2-.8.2-.2.4-.5.6-.7.2-.2.3-.4.4-.7.1-.3.1-.5 0-.7-.1-.2-1-2.3-1.3-3.2-.3-.8-.7-.7-1-.7h-.8c-.3 0-.7.1-1.1.5-.4.4-1.5 1.4-1.5 3.5s1.5 4.1 1.7 4.4c.2.3 3 4.6 7.3 6.4 1 .4 1.8.7 2.4.9 1 .3 2 .3 2.7.2.8-.1 2.5-1 2.8-2 .4-1 .4-1.8.3-2-.1-.2-.4-.3-.8-.5z"
+                    fill="#ffffff"
+                  />
+                </svg>
+              </a>
+
+              <!-- Instagram -->
+              <a
+                href="https://www.instagram.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-social-btn"
+                aria-label="Instagram Batu Mbay Jaya"
+              >
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                  <defs>
+                    <linearGradient
+                      id="footerIgGrad"
+                      x1="0%"
+                      y1="100%"
+                      x2="100%"
+                      y2="0%"
+                    >
+                      <stop offset="0%" stop-color="#feda75" />
+                      <stop offset="28%" stop-color="#fa7e1e" />
+                      <stop offset="56%" stop-color="#d62976" />
+                      <stop offset="82%" stop-color="#962fbf" />
+                      <stop offset="100%" stop-color="#4f5bd5" />
+                    </linearGradient>
+                  </defs>
+                  <rect
+                    x="6"
+                    y="6"
+                    width="52"
+                    height="52"
+                    rx="14"
+                    fill="url(#footerIgGrad)"
+                  />
+                  <rect
+                    x="16"
+                    y="16"
+                    width="32"
+                    height="32"
+                    rx="9"
+                    fill="none"
+                    stroke="#ffffff"
+                    stroke-width="3.6"
+                  />
+                  <circle
+                    cx="32"
+                    cy="32"
+                    r="7.5"
+                    fill="none"
+                    stroke="#ffffff"
+                    stroke-width="3.6"
+                  />
+                  <circle cx="41.5" cy="22.5" r="2.2" fill="#ffffff" />
+                </svg>
+              </a>
+
+              <!-- Facebook -->
+              <a
+                href="https://www.facebook.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-social-btn"
+                aria-label="Facebook Batu Mbay Jaya"
+              >
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                  <circle cx="32" cy="32" r="26" fill="#0866ff" />
+                  <path
+                    d="M35.2 50V33.8h5.4l.8-6.3h-6.2v-4c0-1.8.5-3.1 3.1-3.1h3.3v-5.6c-.6 0-2.5-.2-4.8-.2-4.8 0-8 2.9-8 8.3v4.6h-5.4v6.3h5.4V50h6.4z"
+                    fill="#ffffff"
+                  />
+                </svg>
+              </a>
+
+              <!-- TikTok -->
+              <a
+                href="https://www.tiktok.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-social-btn is-dark"
+                aria-label="TikTok Batu Mbay Jaya"
+              >
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                  <circle cx="32" cy="32" r="26" fill="#0b0b0b" />
+                  <path
+                    d="M37.4 17h4.2c.3 3.1 2.2 5.4 5.2 6v4.3c-2.1 0-3.9-.6-5.3-1.6v11.1c0 5.4-4.2 9.7-9.6 9.7-5.3 0-9.6-4.3-9.6-9.7 0-5.1 4-9.3 9-9.6v4.5c-2.5.3-4.5 2.4-4.5 5.1 0 2.8 2.3 5.1 5.1 5.1s5.1-2.3 5.1-5.1V17z"
+                    fill="#25f4ee"
+                    transform="translate(-1.3, -1)"
+                  />
+                  <path
+                    d="M37.4 17h4.2c.3 3.1 2.2 5.4 5.2 6v4.3c-2.1 0-3.9-.6-5.3-1.6v11.1c0 5.4-4.2 9.7-9.6 9.7-5.3 0-9.6-4.3-9.6-9.7 0-5.1 4-9.3 9-9.6v4.5c-2.5.3-4.5 2.4-4.5 5.1 0 2.8 2.3 5.1 5.1 5.1s5.1-2.3 5.1-5.1V17z"
+                    fill="#fe2c55"
+                    transform="translate(1.3, 1)"
+                  />
+                  <path
+                    d="M37.4 17h4.2c.3 3.1 2.2 5.4 5.2 6v4.3c-2.1 0-3.9-.6-5.3-1.6v11.1c0 5.4-4.2 9.7-9.6 9.7-5.3 0-9.6-4.3-9.6-9.7 0-5.1 4-9.3 9-9.6v4.5c-2.5.3-4.5 2.4-4.5 5.1 0 2.8 2.3 5.1 5.1 5.1s5.1-2.3 5.1-5.1V17z"
+                    fill="#ffffff"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Kolom Tengah: Menu -->
+          <nav class="footer-nav-col" aria-label="Navigasi menu footer">
+            <h3 class="footer-col-heading">Menu</h3>
+            <ul class="footer-links">
+              <li><a href="#beranda">Beranda</a></li>
+              <li><a href="#tentang-kami">Tentang kami</a></li>
+              <li><a href="#produk">Produk</a></li>
+              <li><a href="#portofolio">Proyek</a></li>
+              <li><a href="#cara-pesan">Cara pesan</a></li>
+            </ul>
+          </nav>
+
+          <!-- Kolom Kanan: Bantuan -->
+          <nav class="footer-nav-col" aria-label="Navigasi bantuan footer">
+            <h3 class="footer-col-heading">Bantuan</h3>
+            <ul class="footer-links">
+              <li><a href="#faq">FAQ</a></li>
+              <li><a href="#cara-kerja">Cara kerja pesanan</a></li>
+              <li><a href="#pasar-kami">Pasar kami</a></li>
+              <li><a href="#blog">Blog</a></li>
+              <li><a href="#statistik">Statistika</a></li>
+              <li><a href="#kontak">Kontak</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <!-- Garis Pembatas Horizontal -->
+        <hr class="footer-divider" />
+
+        <!-- Baris Bawah: Copyright & Tautan Legal / Atribusi -->
+        <div class="footer-bottom">
+          <p class="footer-copyright">
+            &copy; 2026 Batu Mbay Jaya. Hak cipta dilindungi.
+          </p>
+
+          <div class="footer-legal-links">
+            <a href="#kontak">Kebijakan privasi</a>
+            <span aria-hidden="true">&middot;</span>
+            <a href="#faq">Syarat dan ketentuan</a>
+            <span aria-hidden="true">&middot;</span>
+            <a href="#atribusi-aset">Atribusi aset</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script/JS/script.js"></script>
+  </body>
+</html>
